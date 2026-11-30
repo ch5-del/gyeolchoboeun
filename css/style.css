@@ -386,16 +386,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__blob--3 { translate: calc(var(--mx, 0) * -60px) calc(var(--my, 0) * 50px); }
 .hero__inner { transform: translate(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 12px)); transition: transform .3s ease-out; }
 
-/* 히어로 제목: 등장 후 글자가 물결처럼 둥실둥실 */
-.hero__title .char {
-  animation-name: charIn, floatChar;
-  animation-duration: .9s, 3.2s;
-  animation-delay: calc(.25s + var(--i) * .12s), calc(1.4s + var(--i) * .2s);
-  animation-iteration-count: 1, infinite;
-  animation-fill-mode: forwards, none;
-  animation-timing-function: cubic-bezier(.2,.7,.2,1), ease-in-out;
-}
-@keyframes floatChar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
 /* 히어로 제목 아래 금색 밑줄이 그려짐 */
 .hero__title { position: relative; width: fit-content; }
