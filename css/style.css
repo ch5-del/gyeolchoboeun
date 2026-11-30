@@ -18,7 +18,7 @@
   --max: 1120px;
   /* 글씨체: 본문 / 제목 (제목 글씨체를 바꾸려면 index.html의 구글폰트 링크도 같이 바꾸세요) */
   --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-heading: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --font-heading: "IBM Plex Sans KR", Pretendard, sans-serif;
 }
 
 /* 제목류는 명조(세리프) 글씨체 */
@@ -139,7 +139,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
   font-size: .9rem; color: rgba(255,255,255,.85);
 }
-.hero__title { font-size: clamp(3.2rem, 10vw, 6.5rem); font-weight: 900; letter-spacing: .04em; }
+.hero__title { font-size: clamp(3.2rem, 10vw, 6.5rem); font-weight: 900; letter-spacing: .14em; }
 .hero__subtitle { margin: 28px 0 40px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: rgba(255,255,255,.85); max-width: 36em; }
 
 /* 등장 애니메이션: 글자가 한 자씩 올라오고, 나머지가 차례로 나타남 */
@@ -390,7 +390,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 히어로 제목 아래 금색 밑줄이 그려짐 */
 .hero__title { position: relative; width: fit-content; }
 .hero__title::after {
-  content: ""; position: absolute; left: 0; bottom: -6px; height: 4px; width: 100%;
+  content: ""; position: absolute; left: 0; bottom: -6px; height: 4px; width: calc(100% - .14em);
   border-radius: 4px; background: var(--accent);
   transform: scaleX(0); transform-origin: left;
   animation: lineDraw .9s 1s cubic-bezier(.6,0,.2,1) forwards;
