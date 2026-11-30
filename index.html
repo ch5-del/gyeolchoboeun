@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동아리 소개</title>
+  <meta name="description" content="학술 동아리 소개 페이지">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 내비게이션 -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo" data-bind="site.name"></a>
+      <nav>
+        <ul class="nav__menu" id="navMenu"></ul>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow" data-bind="hero.eyebrow"></p>
+        <h1 class="hero__title" data-bind="hero.title"></h1>
+        <p class="hero__subtitle" data-bind="hero.subtitle"></p>
+        <a class="btn btn--accent" id="heroBtn"></a>
+      </div>
+    </section>
+
+    <!-- 2. 소개 -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title" data-bind="about.title"></h2>
+        <div class="about__body" id="aboutBody"></div>
+        <ul class="stats" id="aboutStats"></ul>
+      </div>
+    </section>
+
+    <!-- 3. 목표 -->
+    <section class="section section--tint" id="goals">
+      <div class="container">
+        <h2 class="section__title" data-bind="goals.title"></h2>
+        <div class="cards cards--3" id="goalsList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 로드맵 -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <h2 class="section__title" data-bind="roadmap.title"></h2>
+        <p class="section__subtitle" data-bind="roadmap.subtitle"></p>
+        <ol class="roadmap" id="roadmapList"></ol>
+      </div>
+    </section>
+
+    <!-- 5. 교육과정 -->
+    <section class="section section--tint" id="curriculum">
+      <div class="container">
+        <h2 class="section__title" data-bind="curriculum.title"></h2>
+        <p class="section__subtitle" data-bind="curriculum.subtitle"></p>
+        <div class="cards cards--2" id="curriculumList"></div>
+      </div>
+    </section>
+
+    <!-- 6. 연혁 -->
+    <section class="section" id="history">
+      <div class="container">
+        <h2 class="section__title" data-bind="history.title"></h2>
+        <ol class="timeline" id="historyList"></ol>
+      </div>
+    </section>
+
+    <!-- 7. 활동 사진 -->
+    <section class="section section--tint" id="gallery">
+      <div class="container">
+        <h2 class="section__title" data-bind="gallery.title"></h2>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. 지원하기 -->
+    <section class="section apply" id="apply">
+      <div class="container apply__inner">
+        <h2 class="section__title" data-bind="apply.title"></h2>
+        <div class="apply__lines" id="applyLines"></div>
+        <a class="btn btn--accent" id="applyBtn" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. 푸터 -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__name" data-bind="footer.name"></p>
+        <a class="footer__email" id="footerEmail"></a>
+      </div>
+      <ul class="footer__sns" id="footerSns"></ul>
+    </div>
+    <p class="container footer__copy" data-bind="footer.copyright"></p>
+  </footer>
+
+  <!-- 사진 크게 보기 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="닫기">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="이전 사진">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="다음 사진">&#8250;</button>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
