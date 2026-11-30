@@ -111,23 +111,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 떠다니는 빛 덩어리 */
 .hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero__blob {
-  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .7;
   will-change: transform;
 }
 .hero__blob--1 {
   width: 44vw; height: 44vw; min-width: 280px; min-height: 280px; top: -12%; right: -8%;
   background: color-mix(in srgb, var(--accent) 55%, transparent);
-  animation: drift1 18s ease-in-out infinite alternate;
+  animation: drift1 9s ease-in-out infinite alternate;
 }
 .hero__blob--2 {
   width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; bottom: -18%; left: -10%;
   background: color-mix(in srgb, var(--main) 40%, #6fbf9a);
-  animation: drift2 22s ease-in-out infinite alternate;
+  animation: drift2 11s ease-in-out infinite alternate;
 }
 .hero__blob--3 {
   width: 22vw; height: 22vw; min-width: 160px; min-height: 160px; top: 40%; left: 45%;
   background: color-mix(in srgb, var(--accent) 35%, white); opacity: .25;
-  animation: drift3 16s ease-in-out infinite alternate;
+  animation: drift3 8s ease-in-out infinite alternate;
 }
 @keyframes drift1 { to { transform: translate(-12vw, 10vh) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(14vw, -12vh) scale(1.1); } }
@@ -140,7 +140,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: .9rem; color: rgba(255,255,255,.85);
 }
 .hero__title { font-size: clamp(3.2rem, 10vw, 6.5rem); font-weight: 900; letter-spacing: .04em; }
-.hero__subtitle { margin: 16px 0 40px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: rgba(255,255,255,.85); max-width: 36em; }
+.hero__subtitle { margin: 28px 0 40px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: rgba(255,255,255,.85); max-width: 36em; }
 
 /* 등장 애니메이션: 글자가 한 자씩 올라오고, 나머지가 차례로 나타남 */
 .hero__title .char {
@@ -371,4 +371,74 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .lightbox__nav { position: absolute; bottom: 24px; }
   .lightbox__nav--prev { left: calc(50% - 60px); }
   .lightbox__nav--next { right: calc(50% - 60px); }
+}
+
+/* =========================================================
+ * 추가 움직임 효과
+ * ========================================================= */
+
+/* 히어로: 별자리처럼 이어지는 점 네트워크 (main.js가 그림) */
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 히어로: 마우스를 따라 살짝 움직이는 시차 효과 (--mx, --my는 main.js가 설정) */
+.hero__blob--1 { translate: calc(var(--mx, 0) * -40px) calc(var(--my, 0) * -40px); }
+.hero__blob--2 { translate: calc(var(--mx, 0) * 30px) calc(var(--my, 0) * 30px); }
+.hero__blob--3 { translate: calc(var(--mx, 0) * -60px) calc(var(--my, 0) * 50px); }
+.hero__inner { transform: translate(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 12px)); transition: transform .3s ease-out; }
+
+/* 히어로 제목: 등장 후 글자가 물결처럼 둥실둥실 */
+.hero__title .char {
+  animation-name: charIn, floatChar;
+  animation-duration: .9s, 3.2s;
+  animation-delay: calc(.25s + var(--i) * .12s), calc(1.4s + var(--i) * .2s);
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: forwards, none;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1), ease-in-out;
+}
+@keyframes floatChar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* 히어로 제목 아래 금색 밑줄이 그려짐 */
+.hero__title { position: relative; width: fit-content; }
+.hero__title::after {
+  content: ""; position: absolute; left: 0; bottom: -6px; height: 4px; width: 100%;
+  border-radius: 4px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  animation: lineDraw .9s 1s cubic-bezier(.6,0,.2,1) forwards;
+}
+@keyframes lineDraw { to { transform: scaleX(1); } }
+
+/* 스크롤하면 나타나는 효과 (main.js가 .reveal / .is-visible 부여) */
+.reveal {
+  opacity: 0; translate: 0 40px;
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0s);
+}
+.reveal--left { translate: -40px 0; }
+.reveal--zoom { translate: 0 0; scale: .9; transition-property: opacity, scale; }
+.reveal.is-visible { opacity: 1; translate: 0 0; scale: 1; }
+
+/* 로드맵 연결선 / 연혁 세로선이 그려지듯 늘어남 */
+.roadmap::before { transform: scaleX(0); transform-origin: left; transition: transform 1.4s .2s cubic-bezier(.6,0,.2,1); }
+.roadmap.is-visible::before { transform: scaleX(1); }
+.timeline::before { transform: scaleY(0); transform-origin: top; transition: transform 1.4s .2s cubic-bezier(.6,0,.2,1); }
+.timeline.is-visible::before { transform: scaleY(1); }
+@media (max-width: 640px) {
+  .roadmap::before { transform: scaleY(0); transform-origin: top; }
+  .roadmap.is-visible::before { transform: scaleY(1); }
+}
+
+/* 로드맵 번호 원: 나타날 때 튀어오름 */
+.roadmap__step.is-visible .roadmap__num { animation: pop .6s var(--d, 0s) cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes pop { from { scale: .3; } to { scale: 1; } }
+
+/* 섹션 제목 위 금색 막대가 늘어남 */
+.section__title.reveal::before { width: 0; transition: width .8s .3s cubic-bezier(.6,0,.2,1); }
+.section__title.reveal.is-visible::before { width: 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+  .roadmap::before, .timeline::before { transform: none !important; transition: none !important; }
+  .section__title.reveal::before { width: 32px !important; }
+  .hero__inner, .hero__blob { translate: none !important; transform: none !important; }
+  .hero__title::after { transform: none !important; }
 }

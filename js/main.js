@@ -199,4 +199,137 @@
   window.addEventListener("scroll", highlight, { passive: true });
   window.addEventListener("resize", highlight);
   highlight();
+
+  /* =======================================================
+   * 움직임 효과
+   * ======================================================= */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = $("#hero");
+
+  /* ---------- 스크롤하면 나타나기 ---------- */
+  function markReveal(selector, opts) {
+    document.querySelectorAll(selector).forEach((node, i) => {
+      node.classList.add("reveal");
+      if (opts && opts.variant) node.classList.add("reveal--" + opts.variant);
+      if (opts && opts.stagger) node.style.setProperty("--d", (i % opts.stagger.every) * opts.stagger.step + "s");
+    });
+  }
+  markReveal(".section__title");
+  markReveal(".section__subtitle");
+  markReveal(".about__body p", { stagger: { every: 10, step: .12 } });
+  markReveal(".stat", { stagger: { every: 10, step: .1 } });
+  markReveal("#goalsList .card", { stagger: { every: 3, step: .15 } });
+  markReveal(".roadmap__step", { stagger: { every: 4, step: .18 } });
+  markReveal("#curriculumList .card", { stagger: { every: 2, step: .15 } });
+  markReveal(".timeline__item", { variant: "left", stagger: { every: 10, step: .15 } });
+  markReveal(".gallery__item", { variant: "zoom", stagger: { every: 4, step: .08 } });
+  markReveal(".apply__lines, #applyBtn", { stagger: { every: 2, step: .15 } });
+  // 선이 그려지는 컨테이너
+  const lineTargets = [$("#roadmapList"), $("#historyList")].filter(Boolean);
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
+    lineTargets.forEach((n) => n.classList.add("is-visible"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+    lineTargets.forEach((n) => io.observe(n));
+  }
+
+  /* ---------- 히어로: 마우스 시차 효과 ---------- */
+  if (hero && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    hero.addEventListener("mouseleave", () => {
+      hero.style.setProperty("--mx", 0);
+      hero.style.setProperty("--my", 0);
+    });
+  }
+
+  /* ---------- 히어로: 별자리 점 네트워크 ---------- */
+  const canvas = $("#heroCanvas");
+  if (canvas && hero && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    const LINK = 130;          // 점끼리 선이 이어지는 거리
+    const MOUSE_LINK = 180;    // 마우스와 선이 이어지는 거리
+    let w = 0, h = 0, dpr = 1, dots = [], running = false, rafId = 0;
+    const mouse = { x: -9999, y: -9999 };
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(110, Math.round((w * h) / 11000));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 1.8 + 0.8,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0 || d.x > w) d.vx *= -1;
+        if (d.y < 0 || d.y > h) d.vy *= -1;
+        // 마우스 근처 점은 살짝 끌려옴
+        const mdx = mouse.x - d.x, mdy = mouse.y - d.y, md = Math.hypot(mdx, mdy);
+        if (md < MOUSE_LINK && md > 1) { d.x += mdx / md * 0.35; d.y += mdy / md * 0.35; }
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < LINK) {
+            ctx.strokeStyle = "rgba(255,255,255," + (0.22 * (1 - dist / LINK)).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
+        if (md < MOUSE_LINK) {
+          ctx.strokeStyle = "rgba(232,196,120," + (0.5 * (1 - md / MOUSE_LINK)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      for (const d of dots) {
+        ctx.fillStyle = "rgba(255,255,255,.75)";
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function loop() { draw(); rafId = requestAnimationFrame(loop); }
+    function start() { if (!running) { running = true; loop(); } }
+    function stop() { running = false; cancelAnimationFrame(rafId); }
+
+    resize();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { resize(); if (!running) draw(); }, 150);
+    });
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener("mouseleave", () => { mouse.x = mouse.y = -9999; });
+
+    if (reduceMotion) {
+      draw(); // 움직임 줄이기 설정이면 한 번만 그림
+    } else if ("IntersectionObserver" in window) {
+      // 히어로가 화면에 보일 때만 움직임 (배터리 절약)
+      new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(hero);
+    } else {
+      start();
+    }
+  }
 })();
