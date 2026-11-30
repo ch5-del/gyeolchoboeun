@@ -55,6 +55,31 @@
     if (/^https?:/.test(link)) { b.target = "_blank"; b.rel = "noopener"; }
   }
 
+  /* 히어로 배경 사진 슬라이드 (content.js의 hero.photos) */
+  const heroPhotos = ((C.hero && C.hero.photos) || []).map((p) => (typeof p === "string" ? p : p.src)).filter(Boolean);
+  if (heroPhotos.length) {
+    $("#hero").classList.add("hero--photo");
+    const slides = heroPhotos.map((src) => el("div", { class: "hero__slide", style: 'background-image:url("' + src + '")' }));
+    fill($("#heroSlides"), slides);
+    const dots = heroPhotos.length > 1
+      ? heroPhotos.map((_, i) => el("button", { type: "button", class: "hero__dot", "aria-label": (i + 1) + "번째 사진 보기" }))
+      : [];
+    fill($("#heroDots"), dots);
+    let idx = 0, timer = null;
+    const go = (i) => {
+      slides[idx].classList.remove("is-active"); if (dots[idx]) dots[idx].classList.remove("is-active");
+      idx = (i + slides.length) % slides.length;
+      slides[idx].classList.add("is-active"); if (dots[idx]) dots[idx].classList.add("is-active");
+    };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () => {
+      clearInterval(timer);
+      if (slides.length > 1 && !still) timer = setInterval(() => go(idx + 1), (C.hero.photoInterval || 6) * 1000);
+    };
+    dots.forEach((d, i) => d.addEventListener("click", () => { go(i); play(); }));
+    go(0); play();
+  }
+
   /* ---------- 소개 ---------- */
   if (C.about) {
     fill($("#aboutBody"), (C.about.paragraphs || []).map((p) => el("p", null, p)));
@@ -106,6 +131,13 @@
         el("ul", { class: "timeline__events" }, y.events.map((e) => el("li", null, e))))
     ));
   }
+
+  /* 섹션 제목 위 영어 라벨 (content.js의 각 섹션 label) */
+  ["about", "goals", "roadmap", "curriculum", "history", "gallery", "apply"].forEach((id) => {
+    const label = C[id] && C[id].label;
+    const title = document.querySelector("#" + id + " .section__title");
+    if (label && title) title.before(el("p", { class: "section__label" }, label));
+  });
 
   /* ---------- 활동 사진 + 라이트박스 ---------- */
   const photos = (C.gallery && C.gallery.photos) || [];
@@ -214,6 +246,7 @@
       if (opts && opts.stagger) node.style.setProperty("--d", (i % opts.stagger.every) * opts.stagger.step + "s");
     });
   }
+  markReveal(".section__label");
   markReveal(".section__title");
   markReveal(".section__subtitle");
   markReveal(".about__body p", { stagger: { every: 10, step: .12 } });

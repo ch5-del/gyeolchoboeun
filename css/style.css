@@ -432,3 +432,53 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__inner, .hero__blob { translate: none !important; transform: none !important; }
   .hero__title::after { transform: none !important; }
 }
+
+/* =========================================================
+ * 섹션 제목 위 영어 라벨
+ * ========================================================= */
+.section__label {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 12px;
+  font-family: var(--font-heading); font-size: .8rem; font-weight: 700; letter-spacing: .24em;
+  color: color-mix(in srgb, var(--accent) 78%, black);
+}
+.section__label::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--accent); }
+.section__label + .section__title::before { display: none; }
+.apply .section__label { justify-content: center; }
+
+/* =========================================================
+ * 히어로 배경 사진 슬라이드 (content.js의 hero.photos가 있을 때)
+ * ========================================================= */
+.hero__slides, .hero__shade { position: absolute; inset: 0; }
+.hero__shade { display: none; }
+.hero__slide {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.6s ease;
+}
+.hero__slide.is-active { opacity: 1; animation: kenBurns 9s linear forwards; }
+@keyframes kenBurns { from { scale: 1.12; } to { scale: 1; } }
+/* 사진 위에 초록 그라데이션을 덮어 글씨가 잘 보이게 */
+.hero--photo .hero__shade {
+  display: block;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--main) 80%, black) 0%, transparent 35%),
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--main) 88%, black) 0%,
+      color-mix(in srgb, var(--main) 70%, transparent) 50%,
+      color-mix(in srgb, var(--main) 25%, transparent) 100%);
+}
+.hero--photo .hero__blob { opacity: .3; }
+.hero--photo .hero__canvas { opacity: .7; }
+.hero__dots { position: absolute; right: 32px; bottom: 40px; z-index: 2; display: flex; gap: 8px; }
+.hero__dot {
+  width: 28px; height: 4px; padding: 0; border: 0; border-radius: 4px; cursor: pointer;
+  background: rgba(255,255,255,.35); transition: width .4s, background .4s;
+}
+.hero__dot.is-active { width: 48px; background: var(--accent); }
+.hero__dot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero--photo .hero__shade { background: linear-gradient(to top, color-mix(in srgb, var(--main) 85%, black) 10%, color-mix(in srgb, var(--main) 60%, transparent)); }
+  .hero__dots { right: 16px; bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide.is-active { animation: none; }
+}

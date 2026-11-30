@@ -34,10 +34,19 @@ const CONTENT = {
     buttonText: "지원하기",
     // 버튼을 누르면 이동할 곳. "#apply"면 아래 지원 섹션으로, URL이면 구글폼으로 바로 이동
     buttonLink: "#apply",
+    // 배경 사진 (여러 장이면 자동으로 넘어감). 비우면 [] → 초록 배경만 표시
+    // 실제 사진을 images/ 폴더에 넣고 경로를 바꾸세요. 가로로 긴 사진 추천
+    photos: [
+      "images/hero-1.svg",
+      "images/hero-2.svg",
+      "images/hero-3.svg",
+    ],
+    photoInterval: 6, // 사진이 바뀌는 간격 (초)
   },
 
   /* ---------- 2. 동아리 소개 ---------- */
   about: {
+    label: "ABOUT US",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "동아리 소개",
     // 문단 하나당 따옴표 한 덩어리
     paragraphs: [
@@ -51,6 +60,7 @@ const CONTENT = {
 
   /* ---------- 3. 동아리 목표 (카드) ---------- */
   goals: {
+    label: "OUR GOALS",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "동아리 목표",
     items: [
       { title: "[목표 1 제목]", desc: "[목표 1 설명]" },
@@ -61,6 +71,7 @@ const CONTENT = {
 
   /* ---------- 4. 로드맵 (01~04 단계) ---------- */
   roadmap: {
+    label: "ROADMAP",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "로드맵",
     subtitle: "[로드맵 한 줄 설명]",
     steps: [
@@ -73,6 +84,7 @@ const CONTENT = {
 
   /* ---------- 5. 교육과정 (방학 때 배우는 내용) ---------- */
   curriculum: {
+    label: "CURRICULUM",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "교육과정",
     subtitle: "[교육과정 한 줄 설명, 예: 여름방학 8주 동안 다음 내용을 함께 공부합니다.]",
     courses: [
@@ -85,6 +97,7 @@ const CONTENT = {
 
   /* ---------- 6. 연혁 (최신 연도를 맨 위에) ---------- */
   history: {
+    label: "HISTORY",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "연혁",
     years: [
       { year: "[연도]", events: ["[주요 활동]", "[주요 활동]"] },
@@ -94,6 +107,7 @@ const CONTENT = {
 
   /* ---------- 7. 활동 사진 ---------- */
   gallery: {
+    label: "GALLERY",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "활동 사진",
     // src: 사진 경로, caption: 사진 설명 (크게 볼 때 표시됨)
     photos: [
@@ -110,6 +124,7 @@ const CONTENT = {
 
   /* ---------- 8. 지원하기 ---------- */
   apply: {
+    label: "JOIN US",   // 제목 위 작은 영어 글씨 (""로 비우면 안 보임)
     title: "지원하기",
     lines: [
       "[지원 대상 안내]",
