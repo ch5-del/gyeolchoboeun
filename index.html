@@ -6,6 +6,9 @@
   <title>동아리 소개</title>
   <meta name="description" content="학술 동아리 소개 페이지">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,6 +28,12 @@
   <main>
     <!-- 1. 히어로 -->
     <section class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__blob hero__blob--1"></span>
+        <span class="hero__blob hero__blob--2"></span>
+        <span class="hero__blob hero__blob--3"></span>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="아래로 스크롤"><span></span></a>
       <div class="container hero__inner">
         <p class="hero__eyebrow" data-bind="hero.eyebrow"></p>
         <h1 class="hero__title" data-bind="hero.title"></h1>

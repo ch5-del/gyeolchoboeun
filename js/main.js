@@ -30,6 +30,17 @@
   });
   if (C.site && C.site.fullName) document.title = C.site.fullName;
 
+  /* 히어로 제목을 한 글자씩 나눠 등장 애니메이션 적용 */
+  const heroTitle = $(".hero__title");
+  if (heroTitle) {
+    const text = heroTitle.textContent;
+    heroTitle.setAttribute("aria-label", text);
+    heroTitle.replaceChildren(...[...text].map((ch, i) => {
+      const s = el("span", { class: "char", "aria-hidden": "true", style: "--i:" + i }, ch === " " ? " " : ch);
+      return s;
+    }));
+  }
+
   /* ---------- 내비게이션 ---------- */
   fill($("#navMenu"), (C.nav || []).map((n) =>
     el("li", null, el("a", { href: "#" + n.id, "data-target": n.id }, n.label))

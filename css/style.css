@@ -16,7 +16,15 @@
   --nav-h: 64px;
   --radius: 12px;
   --max: 1120px;
+  /* 글씨체: 본문 / 제목 (제목 글씨체를 바꾸려면 index.html의 구글폰트 링크도 같이 바꾸세요) */
   --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-heading: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+}
+
+/* 제목류는 명조(세리프) 글씨체 */
+.nav__logo, .hero__title, .section__title, .card__title, .card__index,
+.roadmap__body h3, .roadmap__num, .timeline__year, .stat strong, .footer__name {
+  font-family: var(--font-heading);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -89,22 +97,88 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     linear-gradient(160deg, var(--main), color-mix(in srgb, var(--main) 75%, black));
   position: relative; overflow: hidden;
 }
-.hero::after { /* 은은한 격자 무늬 */
+.hero::after { /* 은은한 격자 무늬 (천천히 흐름) */
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image:
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 85%);
+  animation: gridPan 24s linear infinite;
 }
+@keyframes gridPan { to { background-position: 48px 48px, 48px 48px; } }
+
+/* 떠다니는 빛 덩어리 */
+.hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero__blob {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
+  will-change: transform;
+}
+.hero__blob--1 {
+  width: 44vw; height: 44vw; min-width: 280px; min-height: 280px; top: -12%; right: -8%;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.hero__blob--2 {
+  width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; bottom: -18%; left: -10%;
+  background: color-mix(in srgb, var(--main) 40%, #6fbf9a);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.hero__blob--3 {
+  width: 22vw; height: 22vw; min-width: 160px; min-height: 160px; top: 40%; left: 45%;
+  background: color-mix(in srgb, var(--accent) 35%, white); opacity: .25;
+  animation: drift3 16s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: translate(-12vw, 10vh) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(14vw, -12vh) scale(1.1); } }
+@keyframes drift3 { to { transform: translate(-18vw, -8vh) scale(.85); } }
+
 .hero__inner { position: relative; z-index: 1; }
 .hero__eyebrow {
   display: inline-block; margin: 0 0 20px; padding: 6px 14px;
   border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
   font-size: .9rem; color: rgba(255,255,255,.85);
 }
-.hero__title { font-size: clamp(3rem, 9vw, 6rem); font-weight: 800; letter-spacing: .02em; }
+.hero__title { font-size: clamp(3.2rem, 10vw, 6.5rem); font-weight: 900; letter-spacing: .04em; }
 .hero__subtitle { margin: 16px 0 40px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: rgba(255,255,255,.85); max-width: 36em; }
+
+/* 등장 애니메이션: 글자가 한 자씩 올라오고, 나머지가 차례로 나타남 */
+.hero__title .char {
+  display: inline-block; opacity: 0;
+  transform: translateY(.5em) rotate(4deg); filter: blur(6px);
+  animation: charIn .9s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay: calc(.25s + var(--i) * .12s);
+}
+@keyframes charIn { to { opacity: 1; transform: none; filter: none; } }
+.hero__eyebrow, .hero__subtitle, .hero .btn {
+  opacity: 0; animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero__eyebrow { animation-delay: .05s; }
+.hero__subtitle { animation-delay: .85s; }
+.hero .btn { animation-delay: 1.05s; }
+@keyframes fadeUp { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+.hero .btn--accent { animation-name: fadeUp, pulse; animation-duration: .8s, 2.4s; animation-delay: 1.05s, 2.2s; animation-iteration-count: 1, infinite; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 16px transparent; }
+}
+
+/* 아래로 스크롤 표시 */
+.hero__scroll {
+  position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 28px; z-index: 1;
+  width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.5); border-radius: 14px;
+  opacity: 0; animation: fadeUp .8s 1.5s forwards;
+}
+.hero__scroll span {
+  position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px;
+  border-radius: 2px; background: #fff; animation: scrollDot 1.8s ease-in-out infinite;
+}
+@keyframes scrollDot { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero::after { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero__blob { filter: blur(60px) !important; opacity: .45 !important; }
+}
 
 /* ---------- 섹션 공통 ---------- */
 .section { padding: 112px 0; }
