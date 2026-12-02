@@ -101,6 +101,18 @@
     if (!stats.length) $("#aboutStats").remove();
   }
 
+  /* ---------- 결초보은이란? ---------- */
+  if (C.meaning) {
+    const q = $("#meaningQuote");
+    q.replaceChildren(...String(C.meaning.quote || "").split(" / ").flatMap((line, i) => (i ? [el("br"), line] : [line])));
+    if (!C.meaning.quote) q.remove();
+    fill($("#meaningBody"), (C.meaning.paragraphs || []).map((p) => el("p", null, rich(p))));
+    const n = $("#meaningNote");
+    if (C.meaning.note) n.replaceChildren(...rich(C.meaning.note)); else n.remove();
+  } else {
+    const sec = $("#meaning"); if (sec) sec.remove();
+  }
+
   /* ---------- 목표 ---------- */
   if (C.goals) {
     fill($("#goalsList"), C.goals.items.map((g, i) =>
@@ -136,6 +148,17 @@
 
   /* ---------- 연혁 ---------- */
   if (C.history) {
+    const hi = $("#historyIntro");
+    if (C.history.intro) hi.replaceChildren(...rich(C.history.intro)); else hi.remove();
+    const hf = $("#historyFeature"), h = C.history.highlight;
+    if (h) {
+      fill(hf, [
+        el("div", { class: "feature__head" },
+          h.badge ? el("span", { class: "feature__badge" }, h.badge) : null,
+          el("h3", { class: "feature__title" }, h.title)),
+        ...(h.paragraphs || []).map((p) => el("p", null, rich(p))),
+      ]);
+    } else hf.remove();
     fill($("#historyList"), C.history.years.map((y) =>
       el("li", { class: "timeline__item" },
         el("span", { class: "timeline__year" }, y.year),
@@ -144,7 +167,7 @@
   }
 
   /* 섹션 제목 위 영어 라벨 (content.js의 각 섹션 label) */
-  ["about", "goals", "roadmap", "curriculum", "history", "gallery", "apply"].forEach((id) => {
+  ["about", "meaning", "goals", "roadmap", "curriculum", "history", "gallery", "apply"].forEach((id) => {
     const label = C[id] && C[id].label;
     const title = document.querySelector("#" + id + " .section__title");
     if (label && title) title.before(el("p", { class: "section__label" }, label));
@@ -264,6 +287,8 @@
   markReveal(".section__title");
   markReveal(".section__subtitle");
   markReveal(".about__body p", { stagger: { every: 10, step: .12 } });
+  markReveal(".meaning__quote, #meaningBody p, .meaning__note", { stagger: { every: 3, step: .15 } });
+  markReveal(".feature");
   markReveal(".person", { stagger: { every: 10, step: .12 } });
   markReveal(".stat", { stagger: { every: 10, step: .1 } });
   markReveal("#goalsList .card", { stagger: { every: 3, step: .15 } });
