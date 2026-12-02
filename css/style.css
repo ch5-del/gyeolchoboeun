@@ -809,3 +809,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__name, .lnb__title { color: var(--vanilla); }
 .hero__scroll { border-color: color-mix(in srgb, var(--vanilla) 50%, transparent); }
 .hero__scroll span { background: var(--vanilla); }
+/* 왼쪽 메뉴 상자: 배너와 겹치지 않고 오른쪽 본문과 같은 높이에서 시작 */
+.sub { padding-top: 40px; }
+.lnb { margin-top: 0; }
+.crumb { padding-top: 0; }
+@media (max-width: 820px) { .sub { padding-top: 0; } .crumb { padding-top: 18px; } }
