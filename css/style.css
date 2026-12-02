@@ -804,3 +804,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 흰 카드들은 살짝 따뜻한 흰색 */
 .home-card:not(.home-card--apply), .person, .lnb__list, .card { background: #fffdf7; }
 .nav.is-mega, .nav__panel, .nav.is-open, .gnb { background-color: var(--bg); }
+/* 어두운 바탕 위 글씨는 흰색 대신 바닐라 */
+.hero, .hero__title, .meaning .section__title, .meaning__quote, .subvis, .home-meaning,
+.footer__name, .lnb__title { color: var(--vanilla); }
+.hero__scroll { border-color: color-mix(in srgb, var(--vanilla) 50%, transparent); }
+.hero__scroll span { background: var(--vanilla); }
