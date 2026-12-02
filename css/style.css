@@ -482,3 +482,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero__slide.is-active { animation: none; }
 }
+
+/* =========================================================
+ * 소개: 강조 문구, 첫 문단, 지도 교수/회장
+ * ========================================================= */
+.about__body p:first-child {
+  font-family: var(--font-heading); font-size: clamp(1.3rem, 2.6vw, 1.6rem); font-weight: 700;
+  line-height: 1.5; color: var(--main); margin-bottom: 1.2em;
+}
+.about__body p { line-height: 1.85; }
+.hl {
+  font-weight: 700; color: var(--main);
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 32%, transparent) 62%);
+}
+.people { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; max-width: 760px; }
+.person {
+  flex: 1 1 240px; display: grid; gap: 4px; padding: 20px 24px;
+  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: #fff;
+}
+.person__role { font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: color-mix(in srgb, var(--accent) 78%, black); }
+.person__name { font-family: var(--font-heading); font-size: 1.25rem; color: var(--main); }
+.person__phone { color: var(--muted); text-decoration: none; font-size: .95rem; }
+.person__phone:hover { color: var(--main); text-decoration: underline; }
+.footer__phone { display: block; margin-top: 4px; text-decoration: none; }
+.footer__phone:hover { color: #fff; text-decoration: underline; }

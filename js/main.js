@@ -22,6 +22,9 @@
   }
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), C);
   const fill = (target, nodes) => { if (target) target.replaceChildren(...nodes); };
+  /** "**강조**"가 들어간 문장을 강조 태그로 바꿔줌 */
+  const rich = (text) => String(text).split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? el("strong", { class: "hl" }, part) : part));
+  const telHref = (n) => "tel:" + String(n).replace(/[^0-9+]/g, "");
 
   /* ---------- 단순 텍스트 바인딩 ---------- */
   document.querySelectorAll("[data-bind]").forEach((node) => {
@@ -82,7 +85,15 @@
 
   /* ---------- 소개 ---------- */
   if (C.about) {
-    fill($("#aboutBody"), (C.about.paragraphs || []).map((p) => el("p", null, p)));
+    fill($("#aboutBody"), (C.about.paragraphs || []).map((p) => el("p", null, rich(p))));
+    const people = C.about.people || [];
+    fill($("#aboutPeople"), people.map((p) =>
+      el("li", { class: "person" },
+        el("span", { class: "person__role" }, p.role),
+        el("strong", { class: "person__name" }, p.name),
+        p.phone ? el("a", { class: "person__phone", href: telHref(p.phone) }, p.phone) : null)
+    ));
+    if (!people.length) $("#aboutPeople").remove();
     const stats = C.about.stats || [];
     fill($("#aboutStats"), stats.map((s) =>
       el("li", { class: "stat" }, el("strong", null, s.value), el("span", null, s.label))
@@ -195,6 +206,9 @@
     const m = $("#footerEmail");
     m.textContent = C.footer.email;
     m.href = "mailto:" + C.footer.email;
+    const ph = $("#footerPhone"), ct = C.footer.contact;
+    if (ct && ct.phone) { ph.textContent = (ct.label ? ct.label + " · " : "") + ct.phone; ph.href = telHref(ct.phone); }
+    else ph.remove();
     fill($("#footerSns"), (C.footer.sns || []).map((s) =>
       el("li", null, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label))
     ));
@@ -250,6 +264,7 @@
   markReveal(".section__title");
   markReveal(".section__subtitle");
   markReveal(".about__body p", { stagger: { every: 10, step: .12 } });
+  markReveal(".person", { stagger: { every: 10, step: .12 } });
   markReveal(".stat", { stagger: { every: 10, step: .1 } });
   markReveal("#goalsList .card", { stagger: { every: 3, step: .15 } });
   markReveal(".roadmap__step", { stagger: { every: 4, step: .18 } });
