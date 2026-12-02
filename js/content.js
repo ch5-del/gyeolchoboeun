@@ -15,16 +15,39 @@ const CONTENT = {
     fullName: "결초보은",    // 브라우저 탭 제목
   },
 
-  /* ---------- 상단 메뉴 (id는 바꾸지 마세요) ---------- */
-  nav: [
-    { id: "about", label: "소개" },
-    { id: "meaning", label: "결초보은이란" },
-    { id: "goals", label: "목표" },
-    { id: "roadmap", label: "로드맵" },
-    { id: "curriculum", label: "교육과정" },
-    { id: "history", label: "연혁" },
-    { id: "gallery", label: "활동 사진" },
-    { id: "apply", label: "지원하기" },
+  /* ---------- 상단 메뉴 ----------
+   * title: 위쪽 메뉴 이름 / label: 하위 페이지 배너의 영어 글씨
+   * pages: 마우스를 올리면 펼쳐지는 하위 메뉴 (id는 바꾸지 마세요)
+   * 순서를 바꾸거나 다른 그룹으로 옮기려면 { id, title } 줄을 통째로 옮기면 됩니다. */
+  menu: [
+    {
+      title: "동아리 소개", label: "ABOUT",
+      pages: [
+        { id: "about", title: "동아리 소개" },
+        { id: "meaning", title: "결초보은이란" },
+        { id: "goals", title: "동아리 목표" },
+        { id: "history", title: "연혁" },
+      ],
+    },
+    {
+      title: "교육과정", label: "PROGRAM",
+      pages: [
+        { id: "roadmap", title: "로드맵" },
+        { id: "curriculum", title: "교육과정" },
+      ],
+    },
+    {
+      title: "활동", label: "ACTIVITY",
+      pages: [
+        { id: "gallery", title: "활동 사진" },
+      ],
+    },
+    {
+      title: "지원하기", label: "JOIN US",
+      pages: [
+        { id: "apply", title: "모집 안내" },
+      ],
+    },
   ],
 
   /* ---------- 1. 히어로 (맨 위 큰 화면) ---------- */

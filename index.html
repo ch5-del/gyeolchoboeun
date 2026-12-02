@@ -15,17 +15,20 @@
   <!-- 내비게이션 -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#hero" class="nav__logo" data-bind="site.name"></a>
-      <nav>
-        <ul class="nav__menu" id="navMenu"></ul>
+      <a href="#/" class="nav__logo" data-bind="site.name"></a>
+      <nav class="gnb" id="gnbWrap" aria-label="주 메뉴">
+        <ul class="gnb__list" id="gnb"></ul>
       </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnbWrap">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="nav__panel" aria-hidden="true"></div>
   </header>
 
   <main>
+   <!-- ===== 메인 화면 ===== -->
+   <div id="homeView">
     <!-- 1. 히어로 -->
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true">
@@ -36,7 +39,7 @@
         <span class="hero__blob hero__blob--3"></span>
         <canvas class="hero__canvas" id="heroCanvas"></canvas>
       </div>
-      <a href="#about" class="hero__scroll" aria-label="아래로 스크롤"><span></span></a>
+      <a href="#/" class="hero__scroll" id="heroScroll" aria-label="아래로 스크롤"><span></span></a>
       <div class="hero__dots" id="heroDots"></div>
       <div class="container hero__inner">
         <p class="hero__eyebrow" data-bind="hero.eyebrow"></p>
@@ -46,6 +49,32 @@
       </div>
     </section>
 
+    <!-- 메인 화면 요약 블록 (main.js가 content.js 내용으로 채움) -->
+    <div id="homeBlocks"></div>
+   </div>
+
+   <!-- ===== 하위 페이지 화면 ===== -->
+   <div id="subView" hidden>
+    <div class="subvis">
+      <div class="container">
+        <p class="subvis__label" id="subLabel"></p>
+        <p class="subvis__title" id="subTitle"></p>
+      </div>
+    </div>
+    <div class="container sub">
+      <aside class="lnb">
+        <p class="lnb__title" id="lnbTitle"></p>
+        <ul class="lnb__list" id="lnbList"></ul>
+      </aside>
+      <div class="sub__main">
+        <nav class="crumb" id="crumb" aria-label="현재 위치"></nav>
+        <div class="sub__content" id="subContent"></div>
+      </div>
+    </div>
+   </div>
+
+   <!-- 각 하위 페이지 내용 (메뉴를 누르면 위 하위 페이지 화면으로 옮겨져 보임) -->
+   <div id="pageStore" hidden>
     <!-- 2. 소개 -->
     <section class="section" id="about">
       <div class="container">
@@ -122,6 +151,7 @@
         <a class="btn btn--accent" id="applyBtn" target="_blank" rel="noopener"></a>
       </div>
     </section>
+   </div>
   </main>
 
   <!-- 9. 푸터 -->

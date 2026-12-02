@@ -44,10 +44,18 @@
     }));
   }
 
-  /* ---------- 내비게이션 ---------- */
-  fill($("#navMenu"), (C.nav || []).map((n) =>
-    el("li", null, el("a", { href: "#" + n.id, "data-target": n.id }, n.label))
+  /* ---------- 상단 메뉴 (마우스를 올리면 하위 메뉴가 펼쳐짐) ---------- */
+  const MENU = (C.menu || []).filter((g) => g.pages && g.pages.length);
+  const PAGES = {};
+  MENU.forEach((g) => g.pages.forEach((p) => { PAGES[p.id] = Object.assign({}, p, { group: g }); }));
+  fill($("#gnb"), MENU.map((g, gi) =>
+    el("li", { class: "gnb__item", "data-group": gi },
+      el("a", { class: "gnb__top", href: "#/" + g.pages[0].id }, g.title),
+      el("ul", { class: "gnb__sub" }, g.pages.map((p) =>
+        el("li", null, el("a", { href: "#/" + p.id, "data-page": p.id }, p.title)))))
   ));
+  const maxSub = Math.max(1, ...MENU.map((g) => g.pages.length));
+  document.documentElement.style.setProperty("--mega-h", (maxSub * 38 + 44) + "px");
 
   /* ---------- 히어로 ---------- */
   if (C.hero) {
@@ -173,6 +181,70 @@
     if (label && title) title.before(el("p", { class: "section__label" }, label));
   });
 
+  /* ---------- 메인 화면 요약 블록 ---------- */
+  const more = (href, text) => el("a", { class: "more", href }, text || "자세히 보기", el("span", { "aria-hidden": "true" }, " →"));
+  const lines = (q) => String(q || "").split(" / ").flatMap((l, i) => (i ? [el("br"), l] : [l]));
+  const titleOf = (id, fallback) => (PAGES[id] && PAGES[id].title) || fallback;
+  const homeCard = (opt) => el("article", { class: "home-card" + (opt.cls ? " " + opt.cls : "") },
+    el("div", { class: "home-card__head" },
+      el("div", null,
+        el("p", { class: "home-card__label" }, opt.label),
+        el("h3", { class: "home-card__title" }, opt.title)),
+      opt.href ? el("a", { class: "home-card__plus", href: opt.href, "aria-label": opt.title + " 더보기" }, "+") : null),
+    el("div", { class: "home-card__body" }, opt.body));
+
+  const homeRows = [];
+  // 1줄: 동아리 소개 + 결초보은이란
+  if (C.about) {
+    const ps = C.about.paragraphs || [];
+    homeRows.push(el("section", { class: "home__row" },
+      el("div", { class: "container home__intro" },
+        el("div", { class: "home-about" },
+          el("p", { class: "section__label" }, C.about.label || "ABOUT US"),
+          el("h2", { class: "section__title" }, C.about.title),
+          ps[0] ? el("p", { class: "home-about__lead" }, rich(ps[0])) : null,
+          ps[1] ? el("p", { class: "home-about__text" }, rich(ps[1])) : null,
+          more("#/about")),
+        C.meaning ? el("a", { class: "home-meaning", href: "#/meaning" },
+          el("p", { class: "home-meaning__label" }, C.meaning.label || ""),
+          el("p", { class: "home-meaning__q" }, lines(C.meaning.quote)),
+          el("span", { class: "home-meaning__more" }, (C.meaning.title || "") + " →")) : null)));
+  }
+  // 2줄: 연혁 / 교육과정 / 지원하기 카드
+  const cards = [];
+  if (C.history) cards.push(homeCard({
+    label: C.history.label, title: titleOf("history", C.history.title), href: "#/history",
+    body: el("ul", { class: "home-hist" }, (C.history.years || []).slice(0, 5).map((y) =>
+      el("li", null, el("strong", null, y.year), el("span", null, (y.events || [])[0] || "")))),
+  }));
+  if (C.curriculum) cards.push(homeCard({
+    label: C.curriculum.label, title: titleOf("curriculum", C.curriculum.title), href: "#/curriculum",
+    body: el("ol", { class: "home-list" }, (C.curriculum.courses || []).slice(0, 5).map((c, i) =>
+      el("li", null, el("span", null, pad(i + 1)), c.title))),
+  }));
+  if (C.apply) cards.push(homeCard({
+    cls: "home-card--apply", label: C.apply.label, title: C.apply.title, href: "#/apply",
+    body: [
+      ...(C.apply.lines || []).map((l) => el("p", null, l)),
+      el("a", { class: "btn btn--accent", href: C.apply.formUrl || "#", target: "_blank", rel: "noopener" }, C.apply.buttonText),
+    ],
+  }));
+  if (cards.length) homeRows.push(el("section", { class: "home__row home__row--tint" },
+    el("div", { class: "container home-cards" }, cards)));
+  // 3줄: 활동 사진 미리보기
+  const homePhotos = ((C.gallery && C.gallery.photos) || []).slice(0, 4);
+  if (homePhotos.length) homeRows.push(el("section", { class: "home__row" },
+    el("div", { class: "container" },
+      el("div", { class: "home-gallery__head" },
+        el("div", null,
+          el("p", { class: "section__label" }, C.gallery.label || "GALLERY"),
+          el("h2", { class: "section__title" }, C.gallery.title)),
+        more("#/gallery", "더보기")),
+      el("div", { class: "home-gallery" }, homePhotos.map((ph) =>
+        el("a", { class: "home-gallery__item", href: "#/gallery", "aria-label": ph.caption || C.gallery.title },
+          el("img", { src: ph.src, alt: ph.caption || "", loading: "lazy" })))))));
+  fill($("#homeBlocks"), homeRows);
+
   /* ---------- 활동 사진 + 라이트박스 ---------- */
   const photos = (C.gallery && C.gallery.photos) || [];
   fill($("#galleryGrid"), photos.map((p, i) =>
@@ -237,37 +309,67 @@
     ));
   }
 
-  /* ---------- 햄버거 메뉴 ---------- */
-  const nav = $("#nav"), toggle = $("#navToggle"), menu = $("#navMenu");
+  /* ---------- 상단 메뉴 동작 ---------- */
+  const nav = $("#nav"), toggle = $("#navToggle"), gnb = $("#gnb");
+  const isMobile = () => window.matchMedia("(max-width: 820px)").matches;
+  function setMega(on) { nav.classList.toggle("is-mega", on && !isMobile()); }
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
   }
+  gnb.addEventListener("mouseenter", () => setMega(true));
+  nav.addEventListener("mouseleave", () => setMega(false));
+  nav.addEventListener("focusin", (e) => { if (gnb.contains(e.target)) setMega(true); });
+  nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget)) setMega(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setMega(false); setMenu(false); } });
   toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
   /* ---------- 스크롤 시 내비게이션 그림자 ---------- */
   const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 현재 섹션 메뉴 강조 ---------- */
-  const links = [...menu.querySelectorAll("a")];
-  const sections = links.map((a) => document.getElementById(a.dataset.target)).filter(Boolean);
-  function highlight() {
-    const line = nav.offsetHeight + window.innerHeight * 0.3;
-    let active = null;
-    for (const s of sections) if (s.getBoundingClientRect().top <= line) active = s.id;
-    // 페이지 맨 아래면 마지막 섹션 강조
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      active = sections.length ? sections[sections.length - 1].id : active;
-    }
-    links.forEach((a) => a.classList.toggle("is-active", a.dataset.target === active));
+  /* 히어로 아래 화살표: 요약 블록으로 스크롤 */
+  const heroScroll = $("#heroScroll");
+  if (heroScroll) heroScroll.addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#homeBlocks").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ---------- 페이지 전환 (주소 끝 #/about 같은 부분으로 결정) ---------- */
+  const homeView = $("#homeView"), subView = $("#subView"), store = $("#pageStore"), subContent = $("#subContent");
+  const baseTitle = document.title;
+  function markActive(id) {
+    const g = id && PAGES[id] ? MENU.indexOf(PAGES[id].group) : -1;
+    gnb.querySelectorAll(".gnb__item").forEach((li) => li.classList.toggle("is-active", Number(li.dataset.group) === g));
+    gnb.querySelectorAll(".gnb__sub a").forEach((a) => a.classList.toggle("is-active", a.dataset.page === id));
   }
-  window.addEventListener("scroll", highlight, { passive: true });
-  window.addEventListener("resize", highlight);
-  highlight();
+  function route() {
+    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    const page = PAGES[id], sec = page && document.getElementById(id);
+    [...subContent.children].forEach((n) => store.append(n));
+    setMenu(false); setMega(false);
+    if (!sec) {
+      homeView.hidden = false; subView.hidden = true;
+      document.title = baseTitle;
+      markActive(null);
+    } else {
+      subContent.append(sec);
+      homeView.hidden = true; subView.hidden = false;
+      const g = page.group;
+      $("#subLabel").textContent = g.label || "";
+      $("#subTitle").textContent = g.title;
+      $("#lnbTitle").textContent = g.title;
+      fill($("#lnbList"), g.pages.map((p) => el("li", null,
+        el("a", { href: "#/" + p.id, class: p.id === id ? "is-active" : null, "aria-current": p.id === id ? "page" : null }, p.title))));
+      fill($("#crumb"), [el("a", { href: "#/" }, "HOME"), el("span", null, g.title), el("strong", null, page.title)]);
+      document.title = page.title + " | " + baseTitle;
+      markActive(id);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  window.addEventListener("hashchange", route);
 
   /* =======================================================
    * 움직임 효과
@@ -283,6 +385,10 @@
       if (opts && opts.stagger) node.style.setProperty("--d", (i % opts.stagger.every) * opts.stagger.step + "s");
     });
   }
+  markReveal(".home-about > *", { stagger: { every: 10, step: .1 } });
+  markReveal(".home-meaning", { variant: "zoom" });
+  markReveal(".home-card", { stagger: { every: 3, step: .15 } });
+  markReveal(".home-gallery__item", { variant: "zoom", stagger: { every: 4, step: .08 } });
   markReveal(".section__label");
   markReveal(".section__title");
   markReveal(".section__subtitle");
@@ -405,4 +511,6 @@
       start();
     }
   }
+
+  route(); // 처음 열었을 때 주소에 맞는 화면 표시
 })();
