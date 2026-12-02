@@ -476,7 +476,7 @@
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
         if (md < MOUSE_LINK) {
-          ctx.strokeStyle = "rgba(232,196,120," + (0.5 * (1 - md / MOUSE_LINK)).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(197,227,132," + (0.5 * (1 - md / MOUSE_LINK)).toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }

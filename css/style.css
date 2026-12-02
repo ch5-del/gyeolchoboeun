@@ -1,16 +1,22 @@
 /* =========================================================
- * 색상은 여기 두 줄만 바꾸면 사이트 전체에 적용됩니다.
+ * 색상 (Vanilla Custard / Pistachio Frost / Midnight Espresso 팔레트)
+ * 여기 세 줄만 바꾸면 사이트 전체에 적용됩니다.
  * ========================================================= */
 :root {
-  --main: #1e4d3b;     /* 메인 색 (내비, 제목, 히어로 배경) — 이전 남색: #1f3a5f */
-  --accent: #c8963e;   /* 포인트 색 (버튼, 번호, 강조선) */
+  --espresso: #200f07;   /* 메인 색 (히어로, 배너, 제목, 푸터) */
+  --pistachio: #c5e384;  /* 포인트 (버튼, 어두운 바탕 위 강조, 형광펜) */
+  --vanilla: #fff9eb;    /* 바탕 */
+
+  --main: var(--espresso);
+  --accent: color-mix(in srgb, var(--pistachio) 42%, #1f3300); /* 밝은 바탕 위 포인트 (진한 피스타치오) */
+  --on-accent: var(--espresso);   /* 버튼 글씨 색 */
 
   /* 아래는 보통 건드릴 필요 없음 */
-  --text: #1c2430;
-  --muted: #5d6878;
-  --line: #e3e6eb;
-  --bg: #ffffff;
-  --tint: #f5f7fa;
+  --text: #2b1d14;
+  --muted: #6b5d52;
+  --line: #ebe2cc;
+  --bg: var(--vanilla);
+  --tint: color-mix(in srgb, var(--pistachio) 20%, var(--vanilla));
   --main-soft: color-mix(in srgb, var(--main) 8%, white);
   --accent-soft: color-mix(in srgb, var(--accent) 14%, white);
   --nav-h: 64px;
@@ -56,7 +62,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-decoration: none;
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.btn--accent { background: var(--accent); color: #fff; }
+.btn--accent { background: var(--accent); color: var(--on-accent); }
 .btn--accent:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
 .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, white); outline-offset: 3px; }
 
@@ -64,7 +70,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   height: var(--nav-h);
-  background: rgba(255,255,255,.92);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color .2s, box-shadow .2s;
@@ -109,7 +115,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero__blob--2 {
   width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; bottom: -18%; left: -10%;
-  background: color-mix(in srgb, var(--main) 40%, #6fbf9a);
+  background: color-mix(in srgb, var(--main) 50%, #a8c46a);
   animation: drift2 11s ease-in-out infinite alternate;
 }
 .hero__blob--3 {
@@ -767,3 +773,34 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .subvis { padding: calc(var(--nav-h) + 40px) 0 44px; }
   .sub__content .meaning { padding: 28px 22px; }
 }
+
+/* =========================================================
+ * 팔레트: 어두운(에스프레소) 바탕 안에서는 포인트를 피스타치오로
+ * ========================================================= */
+.hero, .meaning, .subvis, .home-meaning, .footer, .lightbox {
+  --accent: var(--pistachio);
+}
+/* 버튼은 어디서나 피스타치오 바탕 + 에스프레소 글씨 */
+.btn--accent { background: var(--pistachio); color: var(--espresso); }
+.btn--accent:hover { box-shadow: 0 8px 20px color-mix(in srgb, var(--pistachio) 45%, transparent); }
+/* 형광펜은 피스타치오 */
+.hl { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--pistachio) 75%, transparent) 58%); }
+.meaning .hl { color: var(--pistachio); background: none; }
+/* 지원하기 카드는 피스타치오 바탕 */
+.home-card--apply { color: var(--espresso); background:
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.45), transparent 50%),
+    var(--pistachio); }
+.home-card--apply .home-card__head { border-color: color-mix(in srgb, var(--espresso) 25%, transparent); }
+.home-card--apply .home-card__title, .home-card--apply .home-card__label { color: var(--espresso); }
+.home-card--apply p { color: color-mix(in srgb, var(--espresso) 80%, transparent); }
+.home-card--apply .home-card__plus { border-color: color-mix(in srgb, var(--espresso) 30%, transparent); color: var(--espresso); }
+.home-card--apply .home-card__plus:hover { background: var(--espresso); color: var(--pistachio); }
+.home-card--apply .btn--accent { background: var(--espresso); color: var(--pistachio); }
+/* 연혁 강조 박스 */
+.feature { background: linear-gradient(135deg, color-mix(in srgb, var(--pistachio) 35%, white), #fffdf7 75%); }
+.feature__badge { background: var(--espresso); color: var(--pistachio); }
+/* 하위 페이지 왼쪽 메뉴 제목 */
+.lnb__title { background: var(--espresso); color: var(--pistachio); }
+/* 흰 카드들은 살짝 따뜻한 흰색 */
+.home-card:not(.home-card--apply), .person, .lnb__list, .card { background: #fffdf7; }
+.nav.is-mega, .nav__panel, .nav.is-open, .gnb { background-color: var(--bg); }
