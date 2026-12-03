@@ -203,7 +203,7 @@ const CONTENT = {
       "동계 방학 중 신입 스터디로 기초 교육이 있으니 부담 갖지 않아도 됩니다!",
     ],
     buttonText: "구글폼으로 지원하기",
-    formUrl: "#", // ← 실제 구글폼 주소로 바꾸세요
+    formUrl: "https://forms.gle/s7BNh2cyQtQXaCih6", // 지원 구글폼 주소
   },
 
   /* ---------- 9. 푸터 ---------- */
