@@ -57,7 +57,7 @@ const CONTENT = {
     subtitle: "데이터로 세상을 읽고, 함께 성장하다",
     buttonText: "지원하기",
     // 버튼을 누르면 이동할 곳. "#apply"면 아래 지원 섹션으로, URL이면 구글폼으로 바로 이동
-    buttonLink: "#apply",
+    buttonLink: "https://forms.gle/s7BNh2cyQtQXaCih6",
     // 배경 사진 (여러 장이면 자동으로 넘어감). 비우면 [] → 에스프레소 배경만 표시
     // 예: photos: ["images/mt.jpg", "images/company-visit.jpg"],
     photos: [],
