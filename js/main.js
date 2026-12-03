@@ -225,7 +225,7 @@
   if (C.apply) cards.push(homeCard({
     cls: "home-card--apply", label: C.apply.label, title: C.apply.title, href: "#/apply",
     body: [
-      ...(C.apply.lines || []).map((l) => el("p", null, l)),
+      ...(C.apply.lines || []).map((l) => el("p", null, rich(l))),
       el("a", { class: "btn btn--accent", href: C.apply.formUrl || "#", target: "_blank", rel: "noopener" }, C.apply.buttonText),
     ],
   }));
@@ -290,7 +290,7 @@
 
   /* ---------- 지원하기 ---------- */
   if (C.apply) {
-    fill($("#applyLines"), (C.apply.lines || []).map((l) => el("p", null, l)));
+    fill($("#applyLines"), (C.apply.lines || []).map((l) => el("p", null, rich(l))));
     const a = $("#applyBtn");
     a.textContent = C.apply.buttonText;
     a.href = C.apply.formUrl || "#";

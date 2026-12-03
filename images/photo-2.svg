@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-  <rect width="1200" height="900" fill="rgb(216,216,220)"/>
-  <g fill="none" stroke="#9aa0a8" stroke-width="10" stroke-linejoin="round">
-    <rect x="490" y="370" width="220" height="160" rx="14"/>
-    <circle cx="545" cy="420" r="18" fill="#9aa0a8" stroke="none"/>
-    <path d="M500 520 L580 450 L630 490 L660 465 L700 520"/>
-  </g>
-  <text x="600" y="600" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#8a9099">PHOTO 2</text>
-</svg>
