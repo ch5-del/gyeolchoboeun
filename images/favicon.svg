@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#200f07"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="34" font-weight="700" fill="#fff9eb">결</text>
+  <rect x="16" y="50" width="32" height="3" rx="1.5" fill="#c5e384"/>
+</svg>

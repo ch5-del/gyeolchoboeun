@@ -114,7 +114,6 @@
   if (C.goals) {
     fill($("#goalsList"), C.goals.items.map((g, i) =>
       el("article", { class: "card card--goal" },
-        el("span", { class: "card__index" }, pad(i + 1)),
         el("h3", { class: "card__title" }, g.title),
         el("p", { class: "card__desc" }, g.desc))
     ));
@@ -137,7 +136,6 @@
     fill($("#curriculumList"), C.curriculum.courses.map((c, i) =>
       el("article", { class: "card card--course" },
         el("div", { class: "card__head" },
-          el("span", { class: "card__index" }, pad(i + 1)),
           el("h3", { class: "card__title" }, c.title)),
         el("ul", { class: "bullets" }, (c.bullets || []).map((b) => el("li", null, b))))
     ));
@@ -171,7 +169,7 @@
   });
 
   /* ---------- 메인 화면 요약 블록 ---------- */
-  const more = (href, text) => el("a", { class: "more", href }, text || "자세히 보기", el("span", { "aria-hidden": "true" }, " →"));
+  const more = (href, text) => el("a", { class: "more", href }, text || "자세히 보기");
   const lines = (q) => String(q || "").split(" / ").flatMap((l, i) => (i ? [el("br"), l] : [l]));
   const titleOf = (id, fallback) => (PAGES[id] && PAGES[id].title) || fallback;
   const homeCard = (opt) => el("article", { class: "home-card" + (opt.cls ? " " + opt.cls : "") },
@@ -192,7 +190,7 @@
         al.label ? el("p", { class: "section__label" }, al.label) : null,
         el("h2", { class: "section__title" }, al.title),
         cos.length ? el("p", { class: "alumni__lead" },
-          "졸업생 선배님들은 ", el("strong", null, cos.join(" · ")), " 등에서 일하고 있어요.") : null,
+          "졸업생 선배님들은 ", el("strong", null, cos.join(", ")), " 등에서 일하고 있어요.") : null,
         (al.people || []).length ? el("div", { class: "alumni" }, al.people.map((a) =>
           el("figure", { class: "alumni__card" },
             a.photo ? el("img", { class: "alumni__photo", src: a.photo, alt: a.name + " 선배님", loading: "lazy" }) : null,
@@ -216,7 +214,7 @@
         C.meaning ? el("a", { class: "home-meaning", href: "#/meaning" },
           el("p", { class: "home-meaning__label" }, C.meaning.label || ""),
           el("p", { class: "home-meaning__q" }, lines(C.meaning.quote)),
-          el("span", { class: "home-meaning__more" }, (C.meaning.title || "") + " →")) : null)));
+          el("span", { class: "home-meaning__more" }, "자세히 보기")) : null)));
   }
   // 2줄: 연혁 / 교육과정 / 지원하기 카드
   const cards = [];
