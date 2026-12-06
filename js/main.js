@@ -33,17 +33,6 @@
   });
   if (C.site && C.site.fullName) document.title = C.site.fullName;
 
-  /* 히어로 제목을 한 글자씩 나눠 등장 애니메이션 적용 */
-  const heroTitle = $(".hero__title");
-  if (heroTitle) {
-    const text = heroTitle.textContent;
-    heroTitle.setAttribute("aria-label", text);
-    heroTitle.replaceChildren(...[...text].map((ch, i) => {
-      const s = el("span", { class: "char", "aria-hidden": "true", style: "--i:" + i }, ch === " " ? " " : ch);
-      return s;
-    }));
-  }
-
   /* ---------- 상단 메뉴 (마우스를 올리면 하위 메뉴가 펼쳐짐) ---------- */
   const MENU = (C.menu || []).filter((g) => g.pages && g.pages.length);
   const PAGES = {};
@@ -194,6 +183,25 @@
     el("div", { class: "home-card__body" }, opt.body));
 
   const homeRows = [];
+  // 맨 앞: 선배님들은 지금
+  const al = C.alumni;
+  if (al && ((al.people || []).length || (al.companies || []).length)) {
+    const cos = al.companies || [];
+    homeRows.push(el("section", { class: "home__row home__row--tint" },
+      el("div", { class: "container" },
+        al.label ? el("p", { class: "section__label" }, al.label) : null,
+        el("h2", { class: "section__title" }, al.title),
+        cos.length ? el("p", { class: "alumni__lead" },
+          "졸업생 선배님들은 ", el("strong", null, cos.join(" · ")), " 등에서 일하고 있어요.") : null,
+        (al.people || []).length ? el("div", { class: "alumni" }, al.people.map((a) =>
+          el("figure", { class: "alumni__card" },
+            a.photo ? el("img", { class: "alumni__photo", src: a.photo, alt: a.name + " 선배님", loading: "lazy" }) : null,
+            el("figcaption", { class: "alumni__info" },
+              el("span", { class: "alumni__name" }, a.name, el("small", null, " 선배님")),
+              el("span", { class: "alumni__company" }, a.company),
+              a.role ? el("span", { class: "alumni__role" }, a.role) : null,
+              a.note ? el("span", { class: "alumni__note" }, a.note) : null)))) : null)));
+  }
   // 1줄: 동아리 소개 + 결초보은이란
   if (C.about) {
     const ps = C.about.paragraphs || [];
@@ -330,12 +338,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* 히어로 아래 화살표: 요약 블록으로 스크롤 */
-  const heroScroll = $("#heroScroll");
-  if (heroScroll) heroScroll.addEventListener("click", (e) => {
-    e.preventDefault();
-    $("#homeBlocks").scrollIntoView({ behavior: "smooth" });
-  });
 
   /* ---------- 페이지 전환 (주소 끝 #/about 같은 부분으로 결정) ---------- */
   const homeView = $("#homeView"), subView = $("#subView"), store = $("#pageStore"), subContent = $("#subContent");
@@ -370,147 +372,6 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   window.addEventListener("hashchange", route);
-
-  /* =======================================================
-   * 움직임 효과
-   * ======================================================= */
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hero = $("#hero");
-
-  /* ---------- 스크롤하면 나타나기 ---------- */
-  function markReveal(selector, opts) {
-    document.querySelectorAll(selector).forEach((node, i) => {
-      node.classList.add("reveal");
-      if (opts && opts.variant) node.classList.add("reveal--" + opts.variant);
-      if (opts && opts.stagger) node.style.setProperty("--d", (i % opts.stagger.every) * opts.stagger.step + "s");
-    });
-  }
-  markReveal(".home-about > *", { stagger: { every: 10, step: .1 } });
-  markReveal(".home-meaning", { variant: "zoom" });
-  markReveal(".home-card", { stagger: { every: 3, step: .15 } });
-  markReveal(".home-gallery__item", { variant: "zoom", stagger: { every: 4, step: .08 } });
-  markReveal(".section__label");
-  markReveal(".section__title");
-  markReveal(".section__subtitle");
-  markReveal(".about__body p", { stagger: { every: 10, step: .12 } });
-  markReveal(".meaning__quote, #meaningBody p, .meaning__note", { stagger: { every: 3, step: .15 } });
-  markReveal(".feature");
-  markReveal(".person", { stagger: { every: 10, step: .12 } });
-  markReveal(".stat", { stagger: { every: 10, step: .1 } });
-  markReveal("#goalsList .card", { stagger: { every: 3, step: .15 } });
-  markReveal(".roadmap__step", { stagger: { every: 4, step: .18 } });
-  markReveal("#curriculumList .card", { stagger: { every: 2, step: .15 } });
-  markReveal(".timeline__item", { variant: "left", stagger: { every: 10, step: .15 } });
-  markReveal(".gallery__item", { variant: "zoom", stagger: { every: 4, step: .08 } });
-  markReveal(".apply__lines, #applyBtn", { stagger: { every: 2, step: .15 } });
-  // 선이 그려지는 컨테이너
-  const lineTargets = [$("#roadmapList"), $("#historyList")].filter(Boolean);
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
-    lineTargets.forEach((n) => n.classList.add("is-visible"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-    lineTargets.forEach((n) => io.observe(n));
-  }
-
-  /* ---------- 히어로: 마우스 시차 효과 ---------- */
-  if (hero && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    hero.addEventListener("mousemove", (e) => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-    });
-    hero.addEventListener("mouseleave", () => {
-      hero.style.setProperty("--mx", 0);
-      hero.style.setProperty("--my", 0);
-    });
-  }
-
-  /* ---------- 히어로: 별자리 점 네트워크 ---------- */
-  const canvas = $("#heroCanvas");
-  if (canvas && hero && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    const LINK = 130;          // 점끼리 선이 이어지는 거리
-    const MOUSE_LINK = 180;    // 마우스와 선이 이어지는 거리
-    let w = 0, h = 0, dpr = 1, dots = [], running = false, rafId = 0;
-    const mouse = { x: -9999, y: -9999 };
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(110, Math.round((w * h) / 11000));
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
-        r: Math.random() * 1.8 + 0.8,
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (const d of dots) {
-        d.x += d.vx; d.y += d.vy;
-        if (d.x < 0 || d.x > w) d.vx *= -1;
-        if (d.y < 0 || d.y > h) d.vy *= -1;
-        // 마우스 근처 점은 살짝 끌려옴
-        const mdx = mouse.x - d.x, mdy = mouse.y - d.y, md = Math.hypot(mdx, mdy);
-        if (md < MOUSE_LINK && md > 1) { d.x += mdx / md * 0.35; d.y += mdy / md * 0.35; }
-      }
-      ctx.lineWidth = 1;
-      for (let i = 0; i < dots.length; i++) {
-        const a = dots[i];
-        for (let j = i + 1; j < dots.length; j++) {
-          const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < LINK) {
-            ctx.strokeStyle = "rgba(255,255,255," + (0.22 * (1 - dist / LINK)).toFixed(3) + ")";
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-        const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
-        if (md < MOUSE_LINK) {
-          ctx.strokeStyle = "rgba(197,227,132," + (0.5 * (1 - md / MOUSE_LINK)).toFixed(3) + ")";
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-        }
-      }
-      for (const d of dots) {
-        ctx.fillStyle = "rgba(255,255,255,.75)";
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-
-    function loop() { draw(); rafId = requestAnimationFrame(loop); }
-    function start() { if (!running) { running = true; loop(); } }
-    function stop() { running = false; cancelAnimationFrame(rafId); }
-
-    resize();
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { resize(); if (!running) draw(); }, 150);
-    });
-    hero.addEventListener("mousemove", (e) => {
-      const r = hero.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    });
-    hero.addEventListener("mouseleave", () => { mouse.x = mouse.y = -9999; });
-
-    if (reduceMotion) {
-      draw(); // 움직임 줄이기 설정이면 한 번만 그림
-    } else if ("IntersectionObserver" in window) {
-      // 히어로가 화면에 보일 때만 움직임 (배터리 절약)
-      new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(hero);
-    } else {
-      start();
-    }
-  }
 
   route(); // 처음 열었을 때 주소에 맞는 화면 표시
 })();
