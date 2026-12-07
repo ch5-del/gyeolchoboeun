@@ -84,8 +84,9 @@ const CONTENT = {
     // role: 직무, note: 한마디 (둘 다 없으면 지워도 됨)
     people: [
       { photo: "images/alumni-lee-jaehwa.jpg", name: "이재화", company: "국민은행" },
-      // 사진이 생기면 photo: "images/파일이름.jpg" 추가, 회사가 정해지면 company 채우기
-      { name: "김춘일" },
+      // 사진이 생기면 photo: "images/파일이름.jpg" 추가
+      { name: "김춘일", company: "iM뱅크" },
+      { name: "이현풍", company: "iM뱅크" },
     ],
   },
 
