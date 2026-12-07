@@ -307,8 +307,8 @@
   /* ---------- 푸터 ---------- */
   if (C.footer) {
     const m = $("#footerEmail");
-    m.textContent = C.footer.email;
-    m.href = "mailto:" + C.footer.email;
+    if (C.footer.email) { m.textContent = C.footer.email; m.href = "mailto:" + C.footer.email; }
+    else m.remove();   // 이메일이 비어 있으면 표시 안 함
     const ph = $("#footerPhone"), ct = C.footer.contact;
     if (ct && ct.phone) { ph.textContent = (ct.label ? ct.label + " · " : "") + ct.phone; ph.href = telHref(ct.phone); }
     else ph.remove();
