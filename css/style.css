@@ -1055,3 +1055,11 @@ h1, h2, h3, h4, .intro__note, .intro__phrase, .section__subtitle, .alumni__lead,
   display: grid; grid-template-columns: 5.2em 1fr; column-gap: .75em; align-items: baseline;
 }
 .apply__lines p:has(> strong:first-child) > strong, .home-card--apply p:has(> strong:first-child) > strong { justify-self: start; white-space: nowrap; }
+/* 로드맵: 옆에 메뉴가 있는 하위 페이지에선 4칸이 너무 좁아 글이 잘게 끊김 → 공간이 좁으면 2칸 */
+#roadmap .container { container-type: inline-size; }
+@container (521px <= width <= 920px) {
+  .roadmap { grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 48px; }
+  .roadmap::before { display: none; }
+}
+.roadmap__body h3 { margin: 14px 0 8px; }
+.roadmap__body p { line-height: 1.65; }
