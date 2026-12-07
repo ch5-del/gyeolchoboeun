@@ -159,6 +159,8 @@
     }
     return 1;
   };
+  // 선이 k만큼 그려짐. 0이면 아예 숨겨서 점이 안 남게
+  const drawLine = (el, k) => { el.style.visibility = k > .001 ? "visible" : "hidden"; el.style.strokeDashoffset = 1.05 - k * 1.05; };
   const show = (el, k, y = 10) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * y}px)`; };
   const eyebrow = $(".intro__eyebrow"), phrase = $("#introPhrase"), note = $("#introNote");
   const sub = $(".intro__sub"), cta = $(".intro__cta"), hint = $("#introHint");
@@ -216,8 +218,8 @@
     });
     show(phrase, ease(range(p, .68, .76)), 14);
     // 풀 가닥이 아래에서 위로 자라고 → 고리 하나가 감아 묶음
-    strands.forEach((el, i) => { el.style.strokeDashoffset = 1 - easeIO(range(p, .70 + i * .012, .78 + i * .012)); });
-    band.forEach((el) => { el.style.strokeDashoffset = 1 - easeIO(range(p, .79, .87)); });
+    strands.forEach((el, i) => drawLine(el, easeIO(range(p, .70 + i * .012, .78 + i * .012))));
+    band.forEach((el) => drawLine(el, easeIO(range(p, .79, .87))));
     show(note, ease(range(p, .76, .84)));
     show(sub, ease(range(p, .84, .91)));
     show(cta, ease(range(p, .88, .95)));
