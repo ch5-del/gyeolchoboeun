@@ -50,33 +50,39 @@
   let W = 0, H = 0, blades = [];
   const mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999 };
   const rnd = (a, b) => a + Math.random() * (b - a);
-  // 깊이별 풀 (뒤: 어둡고 짧게 / 앞: 밝고 길게). 앞 줄에는 마른 풀도 조금 섞음
+  // 깊이별 풀. 참고: Dribbble "grass night"(Gajaparan Soma) — 어둠 속에서 풀 끝만 빛을 받아 반짝임,
+  // Hallie Rose Taylor 풀 — 잎 한쪽 면이 밝은 두 톤. 덤불 단위로 모여 자람. tips 마지막 색은 마른 풀
+  // glow: 빛 받은 끝 색, rim: 잎 가장자리 빛 세기
   const LAYERS = [
-    { count: .55, len: [.30, .52], w: [5, 9],   colors: ["#2a2a0f", "#33381a", "#3a3216"] },
-    { count: .65, len: [.42, .70], w: [7, 12],  colors: ["#3f5419", "#4d6a1f", "#56651f"] },
-    { count: .75, len: [.55, .95], w: [10, 18], colors: ["#6a8f2b", "#87ad3c", "#a3c95b", "#8f9a45", "#b9c77a"] },
+    { count: .9,  len: [.28, .50], w: [3, 6],  base: "#1a170a", tips: ["#45531d", "#4f5c22", "#575026"], glow: "#6f7a3c", rim: 0 },
+    { count: 1.0, len: [.40, .68], w: [4, 8],  base: "#222c0e", tips: ["#6c9330", "#7ca53a", "#8a8c3c"], glow: "#b3cc78", rim: .25 },
+    { count: 1.1, len: [.52, .92], w: [5, 10], base: "#2c3f14", tips: ["#8fbb45", "#a2cb58", "#b4d66c", "#bdb672"], glow: "#eef5c8", rim: .55 },
   ];
 
   function build() {
     const dpr = Math.min(2, devicePixelRatio || 1);
     W = stage.clientWidth; H = stage.clientHeight;
     [back, front].forEach((c) => { c.width = W * dpr; c.height = H * dpr; });
-    [bctx, fctx].forEach((c) => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineCap = "round"; c.lineJoin = "round"; });
+    [bctx, fctx].forEach((c) => { c.setTransform(dpr, 0, 0, dpr, 0, 0); });
     blades = [];
     const perPx = W < 700 ? .22 : .16;
     LAYERS.forEach((L, li) => {
       const n = Math.round(W * perPx * L.count);
+      let cx = 0, cLean = 0, cLen = 1, left = 0;
       for (let i = 0; i < n; i++) {
-        const x = rnd(-40, W + 40);
+        // 5~9가닥씩 한 덤불: 덤불끼리는 기울기·키가 비슷함
+        if (left-- <= 0) { cx = rnd(-40, W + 40); cLean = rnd(-.14, .14); cLen = rnd(.8, 1.1); left = 4 + (Math.random() * 5 | 0); }
+        const x = cx + rnd(-16, 16);
         blades.push({
-          layer: li, x, y: H + rnd(4, 30),
-          len: H * rnd(L.len[0], L.len[1]), w: rnd(L.w[0], L.w[1]),
-          color: L.colors[(Math.random() * L.colors.length) | 0],
-          phase: rnd(0, Math.PI * 2), speed: rnd(.7, 1.3), lean: rnd(-.12, .12),
+          layer: li, x, y: H + rnd(4, 26),
+          len: H * rnd(L.len[0], L.len[1]) * cLen, w: rnd(L.w[0], L.w[1]),
+          base: L.base, glow: L.glow, rim: L.rim, tip: L.tips[(Math.random() * L.tips.length) | 0],
+          phase: rnd(0, Math.PI * 2), speed: rnd(.8, 1.25), lean: cLean + (x - cx) * .004 + rnd(-.05, .05),
           side: x < W / 2 ? -1 : 1, dist: Math.min(1, Math.abs(x - W / 2) / (W / 2)), bend: 0,
         });
       }
     });
+    blades.sort((a, b) => a.layer - b.layer || a.len - b.len);
   }
 
   // 끝으로 갈수록 더 휘는 가는 풀잎 하나
@@ -98,8 +104,25 @@
     for (let i = 2; i < L.length; i += 2) ctx.lineTo(L[i], L[i + 1]);
     for (let i = R.length - 2; i >= 0; i -= 2) ctx.lineTo(R[i], R[i + 1]);
     ctx.closePath();
-    ctx.fillStyle = b.color;
+    const g = ctx.createLinearGradient(b.x, b.y + drop, x, y);
+    g.addColorStop(0, b.base);
+    g.addColorStop(.22, b.base);
+    g.addColorStop(.78, b.tip);
+    g.addColorStop(1, b.glow);
+    ctx.fillStyle = g;
     ctx.fill();
+    // 빛 받는 쪽 가장자리 한 줄 (끝으로 갈수록 밝게)
+    if (b.rim) {
+      const r = ctx.createLinearGradient(b.x, b.y + drop, x, y);
+      r.addColorStop(.3, "rgba(238,245,200,0)");
+      r.addColorStop(1, `rgba(238,245,200,${b.rim})`);
+      ctx.beginPath();
+      ctx.moveTo(L[0], L[1]);
+      for (let i = 2; i < L.length; i += 2) ctx.lineTo(L[i], L[i + 1]);
+      ctx.strokeStyle = r;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
   }
 
   // 처음 들어오면 가운데 풀숲이 한 번 바스락 (뭔가 있다는 신호)
@@ -150,7 +173,10 @@
     bctx.clearRect(0, 0, W, H);
     fctx.clearRect(0, 0, W, H);
     for (const b of blades) {
-      const wind = Math.sin(sec * .9 * b.speed + b.x * .004 + b.phase) * .07 + Math.sin(sec * 2.3 + b.phase * 2) * .02;
+      // 바람 (참고: gskinner "Cut by the wind" — 전체 바람 + 풀밭을 가로질러 지나가는 돌풍 물결)
+      const gust = Math.max(0, Math.sin(b.x * .005 - sec * 1.5) * .6 + Math.sin(b.x * .0021 - sec * .7 + 1.3) * .4);
+      const wind = Math.sin(sec * .5) * .04 + gust * gust * .2 * (.6 + b.layer * .2)
+        + Math.sin(sec * 2.6 * b.speed + b.phase) * .018 * (1 + b.layer * .5);
       const tipX = b.x + Math.sin(b.lean) * b.len * .6, midY = b.y - b.len * .55;
       const dx = tipX - mouse.sx, dy = midY - mouse.sy;
       const near = Math.exp(-(dx * dx) / 9800) * (mouse.sy > b.y - b.len ? 1 : 0) * Math.exp(-(dy * dy) / 135000);
