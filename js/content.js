@@ -86,7 +86,7 @@ const CONTENT = {
       { photo: "images/alumni-lee-jaehwa.jpg", name: "이재화", company: "국민은행" },
       // 사진이 생기면 photo: "images/파일이름.jpg" 추가
       { name: "김춘일", company: "iM뱅크" },
-      { name: "이현풍", company: "iM뱅크" },
+      { photo: "images/alumni-lee-hyunpung.jpg", name: "이현풍", company: "iM뱅크" },
     ],
   },
 
