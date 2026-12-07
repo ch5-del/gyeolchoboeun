@@ -142,13 +142,11 @@
    * 각 장면 길이: 풀 갈라짐·글자 등장 2.2초 → 한 글자씩 뜻 3.2초 → 마무리 2초 */
   const KEYS = [[0, 0], [2.2, .36], [5.4, .70], [7.4, 1]];
   let playStart = null;
-  const seen = (() => { try { return sessionStorage.getItem("introSeen") === "1"; } catch (e) { return false; } })();
-  if (still || seen) playStart = -Infinity;
+  if (still) playStart = -Infinity;   // 움직임 줄이기 설정이면 끝 화면만
   function play() {
     if (playStart === -Infinity) return;
     if (playStart !== null) { playStart = -Infinity; return; }   // 재생 중 다시 누르면 끝으로
     playStart = performance.now();
-    try { sessionStorage.setItem("introSeen", "1"); } catch (e) { /* 저장 못 해도 괜찮음 */ }
   }
   const progress = (t) => {
     if (playStart === null) return 0;
@@ -224,7 +222,7 @@
     show(sub, ease(range(p, .84, .91)));
     show(cta, ease(range(p, .88, .95)));
     hint.classList.toggle("is-on", playStart === null && t - t0 > 1900);
-    if (playStart === null && t - t0 > 4500) play();   // 아무것도 안 하면 저절로 시작
+    if (playStart === null && t - t0 > 1500) play();   // 들어오면 풀숲이 한 번 바스락한 뒤 저절로 갈라짐 (누르면 바로)
 
     if (running) raf = requestAnimationFrame(frame);
   }
