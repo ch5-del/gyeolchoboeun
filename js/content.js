@@ -63,7 +63,7 @@ const CONTENT = {
     ],
     phrase: "풀을 묶어 은혜를 갚다",
     phraseNote: "은혜를 입은 노인이 풀을 묶어 적장을 넘어뜨려 은인을 구했다는 옛이야기에서 온 말입니다.",
-    subtitle: "데이터로 세상을 읽고, 함께 성장하다",
+    subtitle: "", // 비워 두면 안 보임
     buttonText: "지원하기",
     // 버튼을 누르면 이동할 곳. "#apply"면 아래 지원 섹션으로, URL이면 구글폼으로 바로 이동
     buttonLink: "https://forms.gle/s7BNh2cyQtQXaCih6",

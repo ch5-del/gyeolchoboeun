@@ -1041,3 +1041,4 @@ html.lenis, html.lenis body { height: auto; }
   display: grid; place-items: center;
   font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: var(--muted);
 }
+.intro__sub:empty { display: none; }
