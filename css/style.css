@@ -1042,3 +1042,16 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: var(--muted);
 }
 .intro__sub:empty { display: none; }
+
+/* ---------- 글 줄바꿈·간격 정리 ---------- */
+/* 마지막 줄에 한두 단어만 남지 않게 (pretty), 짧은 제목·가운데 정렬 글은 줄 길이를 고르게 (balance) */
+p, li, dd, dt, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4, .intro__note, .intro__phrase, .section__subtitle, .alumni__lead, .about__body p:first-child, .home-about__lead,
+.tag, .alumni__info span, .timeline li, .card h3, [class*="__caption"] { text-wrap: balance; }
+.roadmap__body .roadmap__note { margin-top: 10px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+/* 지원 안내: "지원 자격 / 우대 사항 / 모집 기간"을 항목명 | 내용 두 칸으로 → 줄이 넘어가도 내용끼리 줄이 맞음 */
+.apply__lines { max-width: 34em; margin-inline: auto; text-align: left; }
+.apply__lines p:has(> strong:first-child), .home-card--apply p:has(> strong:first-child) {
+  display: grid; grid-template-columns: 5.2em 1fr; column-gap: .75em; align-items: baseline;
+}
+.apply__lines p:has(> strong:first-child) > strong, .home-card--apply p:has(> strong:first-child) > strong { justify-self: start; white-space: nowrap; }

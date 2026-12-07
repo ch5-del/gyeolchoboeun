@@ -127,7 +127,8 @@
         el("div", { class: "roadmap__body" },
           el("span", { class: "tag" }, s.period),
           el("h3", null, s.title),
-          el("p", null, s.desc)))
+          el("p", null, s.desc),
+          s.note ? el("p", { class: "roadmap__note" }, s.note) : null))
     ));
   }
 
