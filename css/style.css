@@ -924,3 +924,113 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 }
 @keyframes heroIn { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes heroLine { to { transform: scaleX(1); } }
+
+/* =========================================================
+ * 메인 첫 화면: 풀숲 → 결초보은(結草報恩)
+ * 화면은 고정된 채로, 스크롤한 만큼 장면이 진행됨 (js/intro.js)
+ * ========================================================= */
+.hero.intro {
+  display: block; height: 460vh; min-height: 0; padding: 0;
+  overflow: visible; background: var(--espresso); color: var(--vanilla);
+}
+.intro__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.intro__grass { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.intro__grass--front { z-index: 3; }
+.intro__title {
+  position: absolute; inset: 0; z-index: 2; padding: var(--nav-h) 24px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; pointer-events: none;
+}
+.intro__eyebrow, .intro__phrase, .intro__note, .intro__sub, .intro__cta,
+.intro__ko, .intro__hj, .intro__mn { opacity: 0; will-change: opacity, transform; }
+.intro__eyebrow { margin: 0 0 20px; font-size: 1rem; color: color-mix(in srgb, var(--vanilla) 70%, transparent); }
+.intro__name { display: flex; justify-content: center; gap: clamp(12px, 4vw, 56px); margin: 0; }
+.intro__col { display: flex; flex-direction: column; align-items: center; }
+.intro__ko {
+  font-family: var(--font-heading); font-weight: 700; line-height: 1.1;
+  font-size: clamp(3.4rem, 12vw, 8.4rem); transition: color .3s ease;
+}
+.intro__col.is-active .intro__ko { color: var(--pistachio); }
+.intro__hj { margin-top: 8px; font-size: clamp(1.1rem, 2.6vw, 1.7rem); color: var(--pistachio); font-weight: 600; }
+.intro__mn { margin-top: 2px; font-size: clamp(.85rem, 1.6vw, 1rem); color: color-mix(in srgb, var(--vanilla) 70%, transparent); }
+.intro__phrase {
+  margin: 28px 0 0; font-family: var(--font-heading); font-weight: 600;
+  font-size: clamp(1.4rem, 3.4vw, 2.2rem); letter-spacing: .02em;
+}
+.intro__note {
+  max-width: 34em; margin: 14px 0 0; font-size: .95rem; line-height: 1.7;
+  color: color-mix(in srgb, var(--vanilla) 62%, transparent);
+}
+.intro__sub { margin: 28px 0 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: color-mix(in srgb, var(--vanilla) 85%, transparent); }
+.intro__cta { margin-top: 28px; pointer-events: auto; }
+.intro__hint {
+  position: absolute; left: 50%; bottom: 36px; z-index: 4; margin: 0; translate: -50% 0;
+  padding: 10px 18px; border-radius: 10px; white-space: nowrap;
+  background: color-mix(in srgb, var(--espresso) 82%, transparent);
+  font-size: .95rem; color: var(--vanilla);
+  opacity: 0; transition: opacity .6s ease;
+}
+.intro__hint.is-on { opacity: 1; }
+.intro__hint b { color: var(--pistachio); font-weight: 600; }
+@media (max-height: 640px) { .intro__note { display: none; } .intro__phrase { margin-top: 16px; } }
+@media (prefers-reduced-motion: reduce) { .hero.intro { height: auto; } .intro__stage { position: relative; } }
+
+/* =========================================================
+ * 애플 스토어 느낌 움직임
+ * 1) 스크롤하면 내용이 살짝 떠오르며 나타남 (js/motion.js가 .rv / .is-in을 붙임)
+ * 2) 페이지 넘어갈 때 메뉴·배너·왼쪽 메뉴는 그대로, 내용만 바뀜
+ * ========================================================= */
+:root { --apple: cubic-bezier(.16, 1, .3, 1); }
+.rv {
+  opacity: 0; translate: 0 28px;
+  transition: opacity .9s var(--apple), translate .9s var(--apple);
+  transition-delay: var(--rv-d, 0ms);
+}
+.rv.is-in { opacity: 1; translate: 0 0; }
+/* 사진은 조금 크게 있다가 제자리로 */
+.gallery__item.rv img, .home-gallery__item.rv img, .alumni__card.rv img {
+  scale: 1.08; transition: scale 1.4s var(--apple); transition-delay: var(--rv-d, 0ms);
+}
+.gallery__item.rv.is-in img, .home-gallery__item.rv.is-in img, .alumni__card.rv.is-in img { scale: 1; }
+.alumni__card { overflow: hidden; }
+
+/* 페이지 전환 */
+.nav { view-transition-name: site-nav; }
+.subvis { view-transition-name: sub-banner; }
+.lnb { view-transition-name: sub-lnb; }
+::view-transition-old(root) { animation: vtOut .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vtIn .6s var(--apple) both; }
+::view-transition-group(sub-banner), ::view-transition-group(sub-lnb) { animation-duration: .5s; animation-timing-function: var(--apple); }
+@keyframes vtOut { to { opacity: 0; transform: scale(.985); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* 첫 화면: 뒤에 큰 한자 외곽선 (켜진 글자) */
+.intro__big {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none;
+}
+.intro__big span {
+  grid-area: 1 / 1; opacity: 0;
+  font-family: "Noto Serif KR", "Batang", serif; font-weight: 700; line-height: 1;
+  font-size: min(78vh, 70vw); color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--pistachio) 45%, transparent);
+  will-change: opacity, transform;
+}
+.intro__ko { letter-spacing: 0; }
+.intro__col.is-active .intro__ko { color: var(--pistachio); }
+
+/* Lenis 부드러운 스크롤 */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* 첫 화면: 스크롤 대신 누르면 재생 → 높이는 한 화면 */
+.hero.intro { height: 100vh; height: 100svh; }
+.intro__stage { position: relative; }
+.intro__stage.is-waiting { cursor: pointer; }
+.intro__hint { border: 0; cursor: pointer; font-family: inherit; pointer-events: none; }
+.intro__hint.is-on { pointer-events: auto; }
+.intro__hint:focus-visible { outline: 3px solid var(--pistachio); outline-offset: 3px; }
+
+/* "풀을 묶어 은혜를 갚다" 아래: 풀잎 두 가닥 + 매듭 */
+.intro__knot { display: block; overflow: visible; width: 120px; height: 72px; margin: 10px auto 2px; }
+.intro__knot path { stroke-dasharray: 1; stroke-dashoffset: 1; }

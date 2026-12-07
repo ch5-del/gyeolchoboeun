@@ -54,6 +54,15 @@ const CONTENT = {
   hero: {
     eyebrow: "계명대학교 빅데이터 분석 & AI 학회",
     title: "결초보은",
+    // 첫 화면에서 한 글자씩 켜지는 한자와 뜻
+    chars: [
+      { ko: "결", hanja: "結", mean: "묶다" },
+      { ko: "초", hanja: "草", mean: "풀" },
+      { ko: "보", hanja: "報", mean: "갚다" },
+      { ko: "은", hanja: "恩", mean: "은혜" },
+    ],
+    phrase: "풀을 묶어 은혜를 갚다",
+    phraseNote: "은혜를 입은 노인이 풀을 묶어 적장을 넘어뜨려 은인을 구했다는 옛이야기에서 온 말입니다.",
     subtitle: "데이터로 세상을 읽고, 함께 성장하다",
     buttonText: "지원하기",
     // 버튼을 누르면 이동할 곳. "#apply"면 아래 지원 섹션으로, URL이면 구글폼으로 바로 이동

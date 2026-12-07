@@ -22,6 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+  <!-- 첫 화면 뒤 큰 한자 (네 글자만 받아옴) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%E7%B5%90%E8%8D%89%E5%A0%B1%E6%81%A9&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,17 +45,33 @@
    <!-- ===== 메인 화면 ===== -->
    <div id="homeView">
     <!-- 1. 히어로 -->
-    <section class="hero" id="hero">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__slides" id="heroSlides"></div>
-        <div class="hero__shade"></div>
-      </div>
-      <div class="hero__dots" id="heroDots"></div>
-      <div class="container hero__inner">
-        <p class="hero__eyebrow" data-bind="hero.eyebrow"></p>
-        <h1 class="hero__title" data-bind="hero.title"></h1>
-        <p class="hero__subtitle" data-bind="hero.subtitle"></p>
-        <a class="btn btn--accent" id="heroBtn"></a>
+    <section class="hero intro" id="hero">
+      <div class="intro__stage">
+        <canvas class="intro__grass" id="grassBack" aria-hidden="true"></canvas>
+        <div class="intro__big" id="introBig" aria-hidden="true"></div>
+        <div class="intro__title">
+          <p class="intro__eyebrow" data-bind="hero.eyebrow"></p>
+          <h1 class="intro__name" id="introName" aria-label="결초보은 (結草報恩)"></h1>
+          <p class="intro__phrase" id="introPhrase"></p>
+          <!-- 참고: 국가유산청 엠블럼(획 + 매듭). 풀 네 가닥(획)을 고리 하나(매듭)로 묶음 -->
+          <svg class="intro__knot" viewBox="0 0 120 72" aria-hidden="true">
+            <g class="intro__strands" fill="none" stroke="#c5e384" stroke-width="3" stroke-linecap="round">
+              <path pathLength="1" d="M42 70 C 53 50, 53 30, 32 6"/>
+              <path pathLength="1" d="M53 70 C 58 50, 58 30, 48 2"/>
+              <path pathLength="1" d="M67 70 C 62 50, 62 30, 72 2"/>
+              <path pathLength="1" d="M78 70 C 67 50, 67 30, 88 6"/>
+            </g>
+            <g class="intro__band" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" d="M46 42 C 54 38, 66 38, 74 42 C 84 47, 94 38, 88 31 C 82 25, 74 34, 86 52" stroke="#200f07" stroke-width="9"/>
+              <path pathLength="1" d="M46 42 C 54 38, 66 38, 74 42 C 84 47, 94 38, 88 31 C 82 25, 74 34, 86 52" stroke="#c5e384" stroke-width="3"/>
+            </g>
+          </svg>
+          <p class="intro__note" id="introNote"></p>
+          <p class="intro__sub" data-bind="hero.subtitle"></p>
+          <div class="intro__cta"><a class="btn btn--accent" id="heroBtn"></a></div>
+        </div>
+        <canvas class="intro__grass intro__grass--front" id="grassFront" aria-hidden="true"></canvas>
+        <button class="intro__hint" id="introHint" type="button"><b>풀숲</b>을 눌러 헤쳐보세요</button>
       </div>
     </section>
 
@@ -186,7 +204,11 @@
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="다음 사진">&#8250;</button>
   </div>
 
+  <!-- 부드러운 스크롤 (Lenis, github.com/darkroomengineering/lenis) -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/content.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

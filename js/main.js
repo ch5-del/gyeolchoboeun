@@ -367,9 +367,15 @@
       document.title = page.title + " | " + baseTitle;
       markActive(id);
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }
-  window.addEventListener("hashchange", route);
+  // 페이지가 넘어갈 때: 메뉴는 그대로, 내용만 부드럽게 바뀜 (지원하는 브라우저에서)
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.addEventListener("hashchange", () => {
+    if (document.startViewTransition && !calm) document.startViewTransition(route);
+    else route();
+  });
 
   route(); // 처음 열었을 때 주소에 맞는 화면 표시
 })();
