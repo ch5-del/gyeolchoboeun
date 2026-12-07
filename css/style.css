@@ -1063,3 +1063,5 @@ h1, h2, h3, h4, .intro__note, .intro__phrase, .section__subtitle, .alumni__lead,
 }
 .roadmap__body h3 { margin: 14px 0 8px; }
 .roadmap__body p { line-height: 1.65; }
+/* 첫 화면 구호: 영문 한 줄을 또렷하게 */
+.intro__sub { font-family: var(--font-heading); font-weight: 700; letter-spacing: .14em; color: var(--accent); font-size: clamp(1rem, 2vw, 1.2rem); }
