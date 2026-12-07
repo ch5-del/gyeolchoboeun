@@ -62,6 +62,7 @@
   function build() {
     const dpr = Math.min(2, devicePixelRatio || 1);
     W = stage.clientWidth; H = stage.clientHeight;
+    const small = W < 700;
     [back, front].forEach((c) => { c.width = W * dpr; c.height = H * dpr; });
     [bctx, fctx].forEach((c) => { c.setTransform(dpr, 0, 0, dpr, 0, 0); });
     blades = [];
@@ -72,11 +73,13 @@
       for (let i = 0; i < n; i++) {
         // 5~9가닥씩 한 덤불: 덤불끼리는 기울기·키가 비슷함
         if (left-- <= 0) { cx = rnd(-40, W + 40); cLean = rnd(-.14, .14); cLen = rnd(.8, 1.1); left = 4 + (Math.random() * 5 | 0); }
-        const x = cx + rnd(-16, 16);
+        const x = cx + rnd(-16, 16), tip = L.tips[(Math.random() * L.tips.length) | 0];
         blades.push({
           layer: li, x, y: H + rnd(4, 26),
           len: H * rnd(L.len[0], L.len[1]) * cLen, w: rnd(L.w[0], L.w[1]),
-          base: L.base, glow: L.glow, rim: L.rim, tip: L.tips[(Math.random() * L.tips.length) | 0],
+          base: L.base, tip, rim: small ? 0 : L.rim,
+          // 휴대폰에선 풀 끝만 밝으면 몸통이 배경에 묻혀 끝이 점처럼 떠 보임 → 앞줄만 살짝 빛나게
+          glow: small && li < 2 ? tip : L.glow,
           phase: rnd(0, Math.PI * 2), speed: rnd(.8, 1.25), lean: cLean + (x - cx) * .004 + rnd(-.05, .05),
           side: x < W / 2 ? -1 : 1, dist: Math.min(1, Math.abs(x - W / 2) / (W / 2)), bend: 0,
         });
@@ -239,7 +242,11 @@
 
   addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-  addEventListener("resize", build);
+  // 손가락을 떼면 풀이 계속 눌려 있지 않게
+  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") mouse.x = mouse.y = -9999; }, { passive: true });
+  // 휴대폰은 스크롤할 때 주소창이 숨었다 나오며 높이만 바뀜 → 너비가 바뀔 때만 풀을 새로 심음
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; build(); } });
   // 다른 페이지에서 돌아오면 크기 다시 재기
   addEventListener("hashchange", () => requestAnimationFrame(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) build(); }));
   build();
