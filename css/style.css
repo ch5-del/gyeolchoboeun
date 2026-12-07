@@ -1034,3 +1034,9 @@ html.lenis, html.lenis body { height: auto; }
 /* "풀을 묶어 은혜를 갚다" 아래: 풀잎 두 가닥 + 매듭 */
 .intro__knot { display: block; overflow: visible; width: 120px; height: 72px; margin: 10px auto 2px; }
 .intro__knot path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* 선배님 사진이 아직 없을 때 */
+.alumni__photo--empty {
+  display: grid; place-items: center;
+  font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: var(--muted);
+}

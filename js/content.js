@@ -80,10 +80,12 @@ const CONTENT = {
     title: "선배님들은 지금",
     // 졸업생 선배님들이 일하는 회사 (한 줄로 표시)
     companies: ["국민은행", "iM뱅크", "넥슨", "SAS Korea"],
-    // 선배님 한 명당 한 줄. photo: 사진 경로, name: 이름, company: 회사
+    // 선배님 한 명당 한 줄. photo: 사진 경로 (없으면 이름 첫 글자 칸), name: 이름, company: 회사
     // role: 직무, note: 한마디 (둘 다 없으면 지워도 됨)
     people: [
       { photo: "images/alumni-lee-jaehwa.jpg", name: "이재화", company: "국민은행" },
+      // 사진이 생기면 photo: "images/파일이름.jpg" 추가, 회사가 정해지면 company 채우기
+      { name: "김춘일" },
     ],
   },
 

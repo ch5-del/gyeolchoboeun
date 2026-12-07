@@ -193,10 +193,11 @@
           "졸업생 선배님들은 ", el("strong", null, cos.join(", ")), " 등에서 일하고 있어요.") : null,
         (al.people || []).length ? el("div", { class: "alumni" }, al.people.map((a) =>
           el("figure", { class: "alumni__card" },
-            a.photo ? el("img", { class: "alumni__photo", src: a.photo, alt: a.name + " 선배님", loading: "lazy" }) : null,
+            a.photo ? el("img", { class: "alumni__photo", src: a.photo, alt: a.name + " 선배님", loading: "lazy" })
+              : el("div", { class: "alumni__photo alumni__photo--empty", "aria-hidden": "true" }, a.name.slice(0, 1)),   // 사진 없으면 이름 첫 글자
             el("figcaption", { class: "alumni__info" },
               el("span", { class: "alumni__name" }, a.name, el("small", null, " 선배님")),
-              el("span", { class: "alumni__company" }, a.company),
+              a.company ? el("span", { class: "alumni__company" }, a.company) : null,
               a.role ? el("span", { class: "alumni__role" }, a.role) : null,
               a.note ? el("span", { class: "alumni__note" }, a.note) : null)))) : null)));
   }
