@@ -233,6 +233,7 @@ const CONTENT = {
     ],
     buttonText: "구글폼으로 지원하기",
     formUrl: "https://forms.gle/s7BNh2cyQtQXaCih6", // 지원 구글폼 주소
+    formQr: "images/apply-qr.svg", // 구글폼 QR 그림 (폼 주소가 바뀌면 QR도 새로 만들어야 함, 비우면 안 보임)
   },
 
   /* ---------- 9. 푸터 ---------- */

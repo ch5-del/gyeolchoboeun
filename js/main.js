@@ -302,6 +302,9 @@
     const a = $("#applyBtn");
     a.textContent = C.apply.buttonText;
     a.href = C.apply.formUrl || "#";
+    if (C.apply.formQr) a.after(el("figure", { class: "apply__qr" },
+      el("img", { src: C.apply.formQr, alt: "지원 구글폼 QR 코드", width: 140, height: 140 }),
+      el("figcaption", null, "카메라로 찍으면 지원서로 바로 연결됩니다")));
   }
 
   /* ---------- 푸터 ---------- */
