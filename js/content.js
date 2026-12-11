@@ -182,7 +182,6 @@ const CONTENT = {
       ],
     },
     years: [
-      { year: "2026", events: ["드래프톤 참가"] },
       { year: "2025", events: ["K-Data Science 컨퍼런스 & 해커톤 창의상", "빅콘테스트 참가"] },
       { year: "2024", events: [
         "공공데이터 활용 도로 관리 효율화 해커톤 최우수상 (대구공공시설관리공단 이사장상)",
